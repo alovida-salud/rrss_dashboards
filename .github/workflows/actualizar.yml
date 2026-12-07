@@ -1,0 +1,33 @@
+name: Actualizar seguidores
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # todos los días, 08:00 en Bolivia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-seguidores
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leer Meta Graph API
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: node scripts/actualizar.mjs
+      - name: Guardar instantánea
+        run: |
+          git config user.name "alovida-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos.js historial.json
+          git diff --cached --quiet || git commit -m "datos: seguidores $(date -u +%F)"
+          git push

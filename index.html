@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AloVida · Comunidad en redes</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#052232" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/alovida-logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ── Tipografías ALOVIDA (autoalojadas, sin CDN) ─────────────────────────── */
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("assets/fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("assets/fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/nunito-sans-variable.woff2") format("woff2"); }
+
+/* ── Tokens (alovida.css v1.1) ───────────────────────────────────────────── */
+:root {
+  --sup-pagina: #FFFFFF;
+  --sup-tarjeta: #FFFFFF;
+  --sup-inset: #F9F8F4;
+  --tinta: #242828;
+  --tinta-2: #4E5151;
+  --tinta-3: #656768;
+  --petroleo: #0B557E;
+  --petroleo-h: #0B4768;
+  --petroleo-x: #072F45;
+  --aguamarina: #4FB3A9;
+  --aguamarina-t: #33706C;
+  --menta: #9FD8D0;
+  --ambar: #E4A96B;
+  --filete: #CDD9D5;
+  --filete-2: #E3EAE7;
+  --sombra-azul: rgba(11, 85, 126, .14);
+  --sombra-azul-suave: rgba(11, 85, 126, .07);
+  --fondo-a: rgba(159, 216, 208, .34);
+  --fondo-b: rgba(79, 179, 169, .16);
+
+  --serie-fb: var(--petroleo);
+  --serie-ig: var(--aguamarina);
+
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --r-card: 28px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 20.6%, 1.043 24.8%, 1.035 28.8%, 1.007 40.2%, .997 48.4%, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sup-pagina: #052232;
+    --sup-tarjeta: rgba(11, 71, 104, .34);
+    --sup-inset: rgba(255, 255, 255, .05);
+    --tinta: #F2F6F5;
+    --tinta-2: #C3D3D1;
+    --tinta-3: #93AAA8;
+    --petroleo: #7ABFE8;
+    --aguamarina-t: #9FD8D0;
+    --filete: rgba(159, 216, 208, .18);
+    --filete-2: rgba(159, 216, 208, .12);
+    --sombra-azul: rgba(0, 0, 0, .32);
+    --sombra-azul-suave: rgba(0, 0, 0, .18);
+    --fondo-a: rgba(11, 85, 126, .55);
+    --fondo-b: rgba(79, 179, 169, .14);
+    --serie-fb: #7ABFE8;
+    --serie-ig: #4FB3A9;
+  }
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--sup-pagina);
+  color: var(--tinta);
+  font: 400 15px/1.55 var(--font-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+/* Fondo vivo: dos focos menta/aguamarina que siguen al puntero, muy suaves. */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 1.6s var(--ease-out);
+}
+body::before {
+  background: radial-gradient(38vmax 38vmax at 18% 12%, var(--fondo-a), transparent 70%);
+  transform: translate(calc(var(--px, 0) * 2.4vmax), calc(var(--py, 0) * 2.4vmax));
+}
+body::after {
+  background: radial-gradient(42vmax 42vmax at 88% 78%, var(--fondo-b), transparent 70%);
+  transform: translate(calc(var(--px, 0) * -1.8vmax), calc(var(--py, 0) * -1.8vmax));
+}
+
+.marco {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+  padding: max(28px, env(safe-area-inset-top)) 0 56px;
+}
+
+/* ── Cabecera ────────────────────────────────────────────────────────────── */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.marca img { height: 34px; width: auto; display: block; }
+.marca .logo-oscuro { display: none; }
+@media (prefers-color-scheme: dark) {
+  .marca .logo-claro { display: none; }
+  .marca .logo-oscuro { display: block; }
+}
+
+.marca-nombre { font: 600 19px/1 var(--font-display); letter-spacing: -.01em; color: var(--petroleo); }
+.marca-sep { width: 1px; height: 22px; background: var(--filete); }
+.marca-sub { font: 500 14px/1 var(--font-display); color: var(--tinta-2); letter-spacing: .01em; }
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sup-tarjeta) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px var(--filete), 0 1px 2px var(--sombra-azul-suave);
+  font: 600 12.5px/1 var(--font-body);
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.punto {
+  position: relative;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--aguamarina);
+}
+.punto::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--aguamarina) 70%, transparent);
+  animation: latido 1.4s var(--ease-out) 3 both;
+  animation-delay: 1.4s;
+}
+.estado[data-viejo] .punto { background: var(--ambar); }
+.estado[data-viejo] .punto::after { animation: none; }
+@keyframes latido {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aguamarina) 70%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* ── Héroe ───────────────────────────────────────────────────────────────── */
+.heroe {
+  position: relative;
+  padding: clamp(56px, 11vh, 112px) 0 clamp(28px, 5vh, 48px);
+  text-align: center;
+}
+.sobretitulo {
+  margin: 0 0 14px;
+  font: 700 11.5px/1 var(--font-body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--aguamarina-t);
+}
+.total {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(88px, 17vw, 196px);
+  line-height: .92;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+  background: linear-gradient(180deg, var(--tinta) 30%, color-mix(in srgb, var(--petroleo) 78%, var(--tinta)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bajada {
+  margin: 18px auto 0;
+  max-width: 34ch;
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  text-wrap: balance;
+}
+.bajada strong { color: var(--tinta); font-weight: 700; }
+
+/* Línea de pulso: el logotipo de ALOVIDA es un latido. Es el único «momento». */
+.pulso {
+  display: block;
+  width: min(760px, 100%);
+  height: 76px;
+  margin: clamp(28px, 5vh, 44px) auto 0;
+  overflow: visible;
+}
+.pulso path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pulso .trazo {
+  stroke: url(#grad-pulso);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dibujar 1.6s cubic-bezier(.65, 0, .35, 1) .25s forwards;
+}
+.pulso .eco { stroke: var(--filete-2); }
+.pulso circle { fill: var(--aguamarina); opacity: 0; animation: aparecer .4s var(--ease-out) 1.75s forwards; }
+@keyframes dibujar { to { stroke-dashoffset: 0; } }
+@keyframes aparecer { to { opacity: 1; } }
+
+/* ── Reparto ─────────────────────────────────────────────────────────────── */
+.reparto {
+  width: min(560px, 100%);
+  margin: 6px auto 0;
+}
+.barra {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: crecer .9s var(--spring) forwards;
+}
+.barra .fb { background: var(--serie-fb); animation-delay: .9s; }
+.barra .ig { background: var(--serie-ig); animation-delay: 1.02s; transform-origin: right center; }
+@keyframes crecer { to { transform: scaleX(1); } }
+.leyenda {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font: 600 13px/1 var(--font-body);
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+.leyenda i {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.leyenda b { color: var(--tinta); font-weight: 700; margin-left: 6px; }
+
+
+/* ── Meta (próximo hito) ─────────────────────────────────────────────────── */
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sup-tarjeta) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px var(--filete), 0 1px 2px var(--sombra-azul-suave);
+  text-align: left;
+}
+.anillo { width: 44px; height: 44px; transform: rotate(-90deg); }
+.anillo circle { fill: none; stroke-width: 4; }
+.anillo .fondo-a { stroke: var(--filete-2); }
+.anillo .avance { stroke: url(#grad-meta); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) 1.1s; }
+.meta-txt { font: 600 13px/1.35 var(--font-body); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.meta-txt b { display: block; font: 500 15px/1.3 var(--font-display); color: var(--tinta); }
+
+/* ── Modo TV (?tv): sólo lo esencial, más grande, sin cursor ─────────────── */
+body.tv { cursor: none; }
+body.tv .plataformas, body.tv .evolucion, body.tv .pie { display: none; }
+body.tv .marco { min-height: 100dvh; display: flex; flex-direction: column; }
+body.tv main { flex: 1; display: grid; place-items: center; }
+body.tv .heroe { padding: 0; width: 100%; }
+body.tv .total { font-size: clamp(140px, 26vw, 360px); }
+body.tv .bajada { font-size: clamp(18px, 2vw, 28px); max-width: 40ch; }
+body.tv .sobretitulo { font-size: 14px; }
+body.tv .reparto { width: min(820px, 100%); }
+body.tv .leyenda { font-size: 17px; }
+body.tv .meta { transform: scale(1.25); margin-top: 48px; }
+body.tv .tv-cifras { display: flex; }
+.tv-cifras { display: none; justify-content: center; gap: clamp(40px, 8vw, 120px); margin-top: 40px; }
+.tv-cifras div { font: 600 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-3); }
+.tv-cifras span { display: block; margin-top: 10px; font: 600 clamp(44px, 5vw, 72px)/1 var(--font-display); letter-spacing: -.03em; color: var(--tinta); font-variant-numeric: tabular-nums; text-transform: none; }
+
+/* ── Plataformas ─────────────────────────────────────────────────────────── */
+.plataformas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(48px, 8vh, 80px);
+}
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 30px 26px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--sup-tarjeta) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px var(--filete-2),
+    0 1px 2px var(--sombra-azul-suave),
+    0 18px 48px -24px var(--sombra-azul);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--dur-slow) var(--spring), box-shadow var(--dur-slow) var(--ease-out);
+}
+/* Halo de la serie: un foco tenue en la esquina, del color de la plataforma. */
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--serie) 16%, transparent), transparent);
+  z-index: -1;
+  transition: transform .8s var(--ease-out);
+}
+.tarjeta.fb { --serie: var(--serie-fb); }
+.tarjeta.ig { --serie: var(--serie-ig); }
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 0 0 1px var(--filete),
+      0 2px 4px var(--sombra-azul-suave),
+      0 28px 64px -28px var(--sombra-azul);
+  }
+  .tarjeta:hover::before { transform: translate(-8%, -8%) scale(1.08); }
+  .tarjeta:hover .ir { opacity: 1; transform: translate(0, 0); }
+}
+.tarjeta:active { transform: scale(.985); transition-duration: var(--dur-fast); }
+.tarjeta:focus-visible { outline: 2px solid var(--aguamarina-t); outline-offset: 3px; }
+
+.t-cab { display: flex; align-items: center; gap: 12px; }
+.icono {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--serie) 12%, transparent);
+  color: var(--serie);
+}
+.icono svg { width: 20px; height: 20px; }
+.t-nombre { font: 500 15px/1.2 var(--font-display); color: var(--tinta); }
+.t-usuario { font: 600 12.5px/1.3 var(--font-body); color: var(--tinta-3); margin-top: 2px; }
+.ir {
+  margin-left: auto;
+  width: 18px; height: 18px;
+  color: var(--tinta-3);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--spring);
+}
+
+.t-cifra {
+  margin-top: 34px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.t-numero {
+  font: 600 clamp(56px, 7vw, 76px)/.95 var(--font-display);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.t-rotulo { font: 600 14px/1 var(--font-body); color: var(--tinta-3); }
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--aguamarina) 16%, transparent);
+  color: var(--aguamarina-t);
+}
+.delta[data-signo="-"] { background: color-mix(in srgb, var(--ambar) 20%, transparent); color: #9A5B1E; }
+.delta[data-signo="0"] { background: var(--sup-inset); color: var(--tinta-3); }
+
+.t-pie {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--filete-2);
+}
+.dato + .dato { padding-left: 18px; border-left: 1px solid var(--filete-2); }
+.dato dt { font: 700 10.5px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
+.dato dd { margin: 8px 0 0; font: 500 20px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Evolución ───────────────────────────────────────────────────────────── */
+.evolucion {
+  margin-top: 20px;
+  padding: 28px 30px 24px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--sup-tarjeta) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px var(--filete-2), 0 1px 2px var(--sombra-azul-suave), 0 18px 48px -24px var(--sombra-azul);
+}
+.e-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.e-cab h2 { margin: 0; font: 500 18px/1.2 var(--font-display); }
+.e-cab p { margin: 0; font: 600 13px/1.3 var(--font-body); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.grafico { position: relative; margin-top: 20px; height: 220px; }
+.grafico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.grafico .eje { stroke: var(--filete-2); stroke-width: 1; shape-rendering: crispEdges; }
+.grafico .etq { fill: var(--tinta-3); font: 600 11px var(--font-body); font-variant-numeric: tabular-nums; }
+.grafico .linea { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.grafico .l-total { stroke: var(--petroleo); }
+.grafico .l-ig { stroke: var(--serie-ig); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.grafico .area { fill: url(#grad-area); }
+.grafico .ultimo { fill: var(--sup-pagina); stroke: var(--petroleo); stroke-width: 2.5; }
+.grafico .guia { stroke: var(--filete); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0; transition: opacity var(--dur-fast); }
+.grafico .marca-h { fill: var(--petroleo); opacity: 0; transition: opacity var(--dur-fast); }
+.globo {
+  position: absolute;
+  top: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--sup-pagina);
+  font: 600 12px/1.45 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -6px) scale(.96);
+  transition: opacity var(--dur-fast), transform var(--dur-base) var(--spring);
+  box-shadow: 0 12px 28px -12px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark) { .globo { background: #F2F6F5; color: #052232; } }
+.globo.visible { opacity: 1; transform: translate(-50%, -12px) scale(1); }
+.globo b { font: 600 15px/1.2 var(--font-display); display: block; }
+.vacio {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  text-align: center;
+  color: var(--tinta-3);
+  font-size: 14px;
+}
+.vacio p { margin: 0; max-width: 36ch; text-wrap: balance; }
+.vacio strong { display: block; color: var(--tinta-2); font: 500 15px/1.4 var(--font-display); margin-bottom: 4px; }
+.e-leyenda { display: flex; gap: 18px; margin-top: 14px; font: 600 12px/1 var(--font-body); color: var(--tinta-3); }
+.e-leyenda span { display: inline-flex; align-items: center; gap: 8px; }
+.e-leyenda i { width: 16px; height: 0; border-top: 2.25px solid var(--petroleo); border-radius: 2px; }
+.e-leyenda i.ig { border-top: 1.5px dashed var(--serie-ig); }
+
+/* ── Pie ─────────────────────────────────────────────────────────────────── */
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  font: 600 12px/1.5 var(--font-body);
+  color: var(--tinta-3);
+}
+.demo {
+  position: fixed;
+  left: 50%; bottom: 20px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ambar);
+  color: #3B2208;
+  font: 700 12px/1 var(--font-body);
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.3);
+}
+
+/* ── Entrada (un solo momento, escalonado) ───────────────────────────────── */
+.entra { opacity: 0; transform: translateY(14px); animation: entrar .9s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+@keyframes entrar { to { opacity: 1; transform: none; } }
+
+/* ── Responsivo ──────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .marco { width: min(100% - 32px, 1120px); padding-top: max(18px, env(safe-area-inset-top)); }
+  .marca-sep, .marca-sub { display: none; }
+  .plataformas { grid-template-columns: 1fr; gap: 14px; }
+  .tarjeta, .evolucion { padding: 22px 22px 20px; border-radius: 24px; }
+  .t-cifra { margin-top: 24px; }
+  .grafico { height: 180px; }
+  .pulso { height: 56px; }
+  .ir { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .punto::after { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="marco">
+
+  <header class="cabecera entra" style="--i:0">
+    <a class="marca" href="https://instagram.com/alovida_app" target="_blank" rel="noopener" aria-label="AloVida">
+      <img class="logo-claro" src="assets/alovida-logo.svg" alt="AloVida">
+      <img class="logo-oscuro" src="assets/alovida-logo-blanco.svg" alt="" aria-hidden="true">
+      <span class="marca-nombre">AloVida</span>
+      <span class="marca-sep" aria-hidden="true"></span>
+      <span class="marca-sub">Comunidad en redes</span>
+    </a>
+    <div class="estado" id="estado" role="status">
+      <span class="punto" aria-hidden="true"></span>
+      <span id="estado-texto">Cargando…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="heroe" aria-labelledby="total">
+      <p class="sobretitulo entra" style="--i:1">Comunidad total</p>
+      <h1 class="total entra" style="--i:2" id="total" data-valor="0">0</h1>
+      <p class="bajada entra" style="--i:3" id="bajada">personas siguen a AloVida.</p>
+
+      <svg class="pulso" viewBox="0 0 760 76" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-pulso" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="var(--aguamarina)" stop-opacity="0"/>
+            <stop offset=".22" stop-color="var(--aguamarina)"/>
+            <stop offset=".62" stop-color="var(--petroleo)"/>
+            <stop offset="1" stop-color="var(--petroleo)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="eco" d="M0 46 H760"/>
+        <path class="trazo" pathLength="1" d="M0 46 H250 C262 46 266 40 272 40 C278 40 282 46 292 46 H318 L332 58 L352 6 L372 70 L386 34 L398 46 H430 C440 46 446 38 454 38 C462 38 468 46 478 46 H760"/>
+        <circle cx="352" cy="6" r="3.5"/>
+      </svg>
+
+      <div class="reparto entra" style="--i:4">
+        <div class="barra" id="barra" role="img">
+          <span class="fb" id="barra-fb"></span>
+          <span class="ig" id="barra-ig"></span>
+        </div>
+        <div class="leyenda">
+          <span><i style="background:var(--serie-fb)"></i>Facebook<b id="pct-fb">—</b></span>
+          <span><i style="background:var(--serie-ig)"></i>Instagram<b id="pct-ig">—</b></span>
+        </div>
+        <div class="tv-cifras" aria-hidden="true">
+          <div>Facebook<span id="tv-fb">—</span></div>
+          <div>Instagram<span id="tv-ig">—</span></div>
+        </div>
+      </div>
+
+      <div class="meta entra" style="--i:5" id="meta" hidden>
+        <svg class="anillo" viewBox="0 0 44 44" aria-hidden="true">
+          <defs><linearGradient id="grad-meta" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--aguamarina)"/><stop offset="1" stop-color="var(--petroleo)"/></linearGradient></defs>
+          <circle class="fondo-a" cx="22" cy="22" r="18"/>
+          <circle class="avance" id="meta-avance" cx="22" cy="22" r="18" pathLength="1"/>
+        </svg>
+        <div class="meta-txt" id="meta-txt"></div>
+      </div>
+    </section>
+
+    <section class="plataformas" aria-label="Seguidores por red">
+      <a class="tarjeta fb entra" style="--i:6" id="t-fb" target="_blank" rel="noopener">
+        <div class="t-cab">
+          <span class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21.5v-7.8h2.6l.4-3.1h-3V8.7c0-.9.3-1.5 1.5-1.5h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3.1h2.6v7.8h3.1Z"/></svg>
+          </span>
+          <div>
+            <div class="t-nombre">Facebook</div>
+            <div class="t-usuario" id="fb-nombre">—</div>
+          </div>
+          <svg class="ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <div class="t-cifra">
+          <span class="t-numero" id="fb-num" data-valor="0">0</span>
+          <span class="t-rotulo">seguidores</span>
+          <span class="delta" id="fb-delta" hidden></span>
+        </div>
+        <dl class="t-pie">
+          <div class="dato"><dt>Me gusta</dt><dd id="fb-megusta">—</dd></div>
+          <div class="dato"><dt>Del total</dt><dd id="fb-pct">—</dd></div>
+        </dl>
+      </a>
+
+      <a class="tarjeta ig entra" style="--i:7" id="t-ig" target="_blank" rel="noopener">
+        <div class="t-cab">
+          <span class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <div class="t-nombre">Instagram</div>
+            <div class="t-usuario" id="ig-usuario">—</div>
+          </div>
+          <svg class="ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <div class="t-cifra">
+          <span class="t-numero" id="ig-num" data-valor="0">0</span>
+          <span class="t-rotulo">seguidores</span>
+          <span class="delta" id="ig-delta" hidden></span>
+        </div>
+        <dl class="t-pie">
+          <div class="dato"><dt>Publicaciones</dt><dd id="ig-pub">—</dd></div>
+          <div class="dato"><dt>Por publicación</dt><dd id="ig-ratio">—</dd></div>
+        </dl>
+      </a>
+    </section>
+
+    <section class="evolucion entra" style="--i:8" aria-labelledby="e-titulo">
+      <div class="e-cab">
+        <h2 id="e-titulo">Evolución</h2>
+        <p id="e-resumen"></p>
+      </div>
+      <div class="grafico" id="grafico"></div>
+      <div class="e-leyenda" id="e-leyenda" hidden>
+        <span><i></i>Total</span>
+        <span><i class="ig"></i>Instagram</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie entra" style="--i:9">
+    <span>Fuente: Meta Graph API · Facebook e Instagram</span>
+    <span id="pie-fecha"></span>
+  </footer>
+</div>
+
+<script src="datos.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = new Intl.NumberFormat('es-BO');
+  const fmt1 = new Intl.NumberFormat('es-BO', { maximumFractionDigits: 1 });
+  const pct = new Intl.NumberFormat('es-BO', { style: 'percent', maximumFractionDigits: 0 });
+  const fechaLarga = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fechaCorta = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short' });
+  const relativa = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let D = window.ALOVIDA_RRSS;
+  const esDemo = new URLSearchParams(location.search).has('demo');
+
+  if (!D) {
+    $('estado-texto').textContent = 'Sin datos: ejecuta scripts/actualizar.mjs';
+    $('estado').dataset.viejo = '';
+    return;
+  }
+
+  // ?demo — historia sintética para ver el gráfico. Marcada en pantalla.
+  if (esDemo) {
+    const hoy = new Date(D.actualizado);
+    let fb = D.facebook.seguidores - 64, ig = D.instagram.seguidores - 92;
+    const h = [];
+    for (let i = 59; i >= 0; i--) {
+      const f = new Date(hoy); f.setDate(f.getDate() - i);
+      if (i > 0) { fb += Math.round(Math.random() * 2.2); ig += Math.round(Math.random() * 3.1); }
+      else { fb = D.facebook.seguidores; ig = D.instagram.seguidores; }
+      h.push({ fecha: f.toISOString().slice(0, 10), facebook: Math.min(fb, D.facebook.seguidores), instagram: Math.min(ig, D.instagram.seguidores) });
+    }
+    D = { ...D, historial: h };
+    const b = document.createElement('div');
+    b.className = 'demo'; b.textContent = 'Vista de ejemplo · historial simulado';
+    document.body.append(b);
+  }
+
+  const fb = D.facebook?.seguidores ?? 0;
+  const ig = D.instagram?.seguidores ?? 0;
+  const total = fb + ig;
+  const hist = D.historial ?? [];
+
+  // ── Conteo animado (ease-out exponencial, respeta reducir movimiento) ──
+  function contar(el, hasta, retraso = 0) {
+    el.dataset.valor = hasta;
+    if (quieto) { el.textContent = fmt.format(hasta); return; }
+    const dur = 1500;
+    setTimeout(() => {
+      const t0 = performance.now();
+      const paso = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = fmt.format(Math.round(hasta * e));
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }, retraso);
+  }
+
+  contar($('total'), total, 200);
+  contar($('fb-num'), fb, 520);
+  contar($('ig-num'), ig, 600);
+  $('total').setAttribute('aria-label', `${fmt.format(total)} seguidores en total`);
+
+  $('bajada').innerHTML =
+    `personas siguen a AloVida entre <strong>Facebook</strong> e <strong>Instagram</strong>.`;
+
+  // ── Reparto ──
+  const pFb = total ? fb / total : .5, pIg = total ? ig / total : .5;
+  $('barra-fb').style.flex = `${pFb} 1 0`;
+  $('barra-ig').style.flex = `${pIg} 1 0`;
+  $('barra').setAttribute('aria-label', `Facebook ${pct.format(pFb)}, Instagram ${pct.format(pIg)}`);
+  $('pct-fb').textContent = pct.format(pFb);
+  $('pct-ig').textContent = pct.format(pIg);
+
+
+  // ── Próximo hito: la siguiente cifra redonda (500, 1.000, 2.500, 5.000…) ──
+  const hitos = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  const hito = hitos.find((h) => h > total);
+  if (hito) {
+    $('meta').hidden = false;
+    $('meta-txt').innerHTML = `<b>Próxima meta: ${fmt.format(hito)}</b>${hito - total === 1 ? 'Falta 1 seguidor' : `Faltan ${fmt.format(hito - total)} seguidores`} · ${Math.floor((total / hito) * 100)} %`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $('meta-avance').style.strokeDashoffset = 1 - Math.max(.02, total / hito);
+    }));
+  }
+
+  // ── Modo TV: ?tv — esencial, recarga cada 10 min; «f» = pantalla completa ──
+  if (new URLSearchParams(location.search).has('tv')) {
+    document.body.classList.add('tv');
+    $('tv-fb').textContent = fmt.format(fb);
+    $('tv-ig').textContent = fmt.format(ig);
+    setTimeout(() => location.reload(), 10 * 60 * 1000);
+    addEventListener('keydown', (e) => { if (e.key === 'f') document.documentElement.requestFullscreen?.(); });
+  }
+
+  // ── Tarjetas ──
+  $('t-fb').href = D.facebook.enlace;
+  $('fb-nombre').textContent = D.facebook.nombre;
+  $('fb-megusta').textContent = D.facebook.meGusta != null ? fmt.format(D.facebook.meGusta) : '—';
+  $('fb-pct').textContent = pct.format(pFb);
+
+  if (D.instagram) {
+    $('t-ig').href = D.instagram.enlace;
+    $('ig-usuario').textContent = '@' + D.instagram.usuario;
+    $('ig-pub').textContent = fmt.format(D.instagram.publicaciones);
+    $('ig-ratio').textContent = D.instagram.publicaciones ? fmt1.format(ig / D.instagram.publicaciones) : '—';
+  }
+
+  // ── Variación contra el punto anterior del historial ──
+  function delta(el, ahora, antes, desde) {
+    if (antes == null) return;
+    const d = ahora - antes;
+    el.hidden = false;
+    el.dataset.signo = d > 0 ? '+' : d < 0 ? '-' : '0';
+    el.textContent = (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt.format(Math.abs(d));
+    el.title = `Desde el ${fechaCorta.format(desde)}`;
+  }
+  if (hist.length > 1) {
+    const prev = hist[hist.length - 2];
+    const fPrev = new Date(prev.fecha + 'T12:00:00');
+    delta($('fb-delta'), fb, prev.facebook, fPrev);
+    delta($('ig-delta'), ig, prev.instagram, fPrev);
+  }
+
+  // ── Estado (frescura del dato) ──
+  const act = new Date(D.actualizado);
+  function pintarEstado() {
+    const min = Math.round((Date.now() - act) / 60000);
+    let txt;
+    if (min < 1) txt = 'Actualizado recién';
+    else if (min < 60) txt = 'Actualizado ' + relativa.format(-min, 'minute');
+    else if (min < 60 * 24) txt = 'Actualizado ' + relativa.format(-Math.round(min / 60), 'hour');
+    else txt = 'Actualizado ' + relativa.format(-Math.round(min / 1440), 'day');
+    $('estado-texto').textContent = txt;
+    if (min > 60 * 36) $('estado').dataset.viejo = ''; else delete $('estado').dataset.viejo;
+  }
+  pintarEstado();
+  setInterval(pintarEstado, 60000);
+  $('pie-fecha').textContent = fechaLarga.format(act);
+
+  // ── Gráfico de evolución (SVG a mano, sin librerías) ──
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = $('grafico');
+  function el(tag, attrs, padre) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    padre && padre.append(n);
+    return n;
+  }
+
+  function dibujar() {
+    g.innerHTML = '';
+    if (hist.length < 2) {
+      $('e-resumen').textContent = hist.length ? `Primer registro: ${fechaCorta.format(new Date(hist[0].fecha + 'T12:00:00'))}` : '';
+      g.insertAdjacentHTML('beforeend',
+        `<div class="vacio"><p><strong>La curva empieza aquí.</strong>Cada actualización suma un punto por día; con dos registros aparece la tendencia.</p></div>`);
+      return;
+    }
+    $('e-leyenda').hidden = false;
+    const W = g.clientWidth, H = g.clientHeight;
+    const m = { t: 16, r: 8, b: 26, l: 40 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const pts = hist.map((p) => ({ f: new Date(p.fecha + 'T12:00:00'), t: p.facebook + p.instagram, ig: p.instagram, fb: p.facebook }));
+    const maxV = Math.max(...pts.map((p) => p.t));
+    const minV = Math.min(...pts.map((p) => p.ig));
+    const paso = Math.pow(10, Math.floor(Math.log10(Math.max(1, maxV - minV)))) || 1;
+    const y0 = Math.max(0, Math.floor(minV / paso) * paso - paso);
+    const y1 = Math.ceil(maxV / paso) * paso + (paso / 2);
+    const x = (i) => m.l + (pts.length === 1 ? iw / 2 : (i / (pts.length - 1)) * iw);
+    const y = (v) => m.t + ih - ((v - y0) / (y1 - y0)) * ih;
+
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Seguidores totales: de ${fmt.format(pts[0].t)} a ${fmt.format(pts.at(-1).t)}` }, g);
+    const defs = el('defs', {}, svg);
+    const lg = el('linearGradient', { id: 'grad-area', x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+    el('stop', { offset: 0, 'stop-color': 'var(--aguamarina)', 'stop-opacity': .28 }, lg);
+    el('stop', { offset: 1, 'stop-color': 'var(--aguamarina)', 'stop-opacity': 0 }, lg);
+
+    // Ejes: 4 líneas guía con etiquetas
+    for (let k = 0; k <= 3; k++) {
+      const v = y0 + ((y1 - y0) * k) / 3;
+      el('line', { class: 'eje', x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
+      const t = el('text', { class: 'etq', x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end' }, svg);
+      t.textContent = fmt.format(Math.round(v));
+    }
+    const nEtq = Math.min(pts.length, W < 500 ? 3 : 5);
+    for (let k = 0; k < nEtq; k++) {
+      const i = Math.round((k / (nEtq - 1)) * (pts.length - 1));
+      const t = el('text', { class: 'etq', x: x(i), y: H - 4, 'text-anchor': k === 0 ? 'start' : k === nEtq - 1 ? 'end' : 'middle' }, svg);
+      t.textContent = fechaCorta.format(pts[i].f);
+    }
+
+    // Curva suave (monótona) para no inventar picos
+    function curva(vals) {
+      const P = vals.map((v, i) => [x(i), y(v)]);
+      if (P.length < 3) return 'M' + P.map((p) => p.join(' ')).join(' L');
+      let d = `M${P[0][0]} ${P[0][1]}`;
+      for (let i = 0; i < P.length - 1; i++) {
+        const [x0, yA] = P[i], [x1, yB] = P[i + 1];
+        const cx = (x1 - x0) / 2;
+        d += ` C${x0 + cx} ${yA} ${x1 - cx} ${yB} ${x1} ${yB}`;
+      }
+      return d;
+    }
+    const dT = curva(pts.map((p) => p.t));
+    el('path', { class: 'area', d: `${dT} L${x(pts.length - 1)} ${m.t + ih} L${x(0)} ${m.t + ih} Z` }, svg);
+    el('path', { class: 'linea l-ig', d: curva(pts.map((p) => p.ig)) }, svg);
+    const lt = el('path', { class: 'linea l-total', d: dT, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': quieto ? 0 : 1 }, svg);
+    if (!quieto) lt.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1400, delay: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    el('circle', { class: 'ultimo', cx: x(pts.length - 1), cy: y(pts.at(-1).t), r: 5 }, svg);
+
+    // Inspección con puntero / dedo
+    const guia = el('line', { class: 'guia', y1: m.t, y2: m.t + ih }, svg);
+    const mh = el('circle', { class: 'marca-h', r: 4 }, svg);
+    const globo = document.createElement('div');
+    globo.className = 'globo';
+    g.append(globo);
+    const mover = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - m.l) / iw) * (pts.length - 1))));
+      const p = pts[i];
+      guia.setAttribute('x1', x(i)); guia.setAttribute('x2', x(i)); guia.style.opacity = 1;
+      mh.setAttribute('cx', x(i)); mh.setAttribute('cy', y(p.t)); mh.style.opacity = 1;
+      globo.innerHTML = `<b>${fmt.format(p.t)}</b>${fechaCorta.format(p.f)} · FB ${fmt.format(p.fb)} · IG ${fmt.format(p.ig)}`;
+      const gx = Math.max(80, Math.min(W - 80, x(i)));
+      globo.style.left = gx + 'px';
+      globo.style.top = (y(p.t) - 38) + 'px';
+      globo.classList.add('visible');
+    };
+    const salir = () => { guia.style.opacity = 0; mh.style.opacity = 0; globo.classList.remove('visible'); };
+    svg.addEventListener('pointermove', mover);
+    svg.addEventListener('pointerdown', mover);
+    svg.addEventListener('pointerleave', salir);
+
+    const primero = pts[0], ultimo = pts.at(-1);
+    const dif = ultimo.t - primero.t;
+    const dias = Math.round((ultimo.f - primero.f) / 864e5);
+    $('e-resumen').textContent = `${dif >= 0 ? '+' : '−'}${fmt.format(Math.abs(dif))} en ${fmt.format(dias)} ${dias === 1 ? 'día' : 'días'}`;
+  }
+  dibujar();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(dibujar, 120); });
+
+  // ── Fondo vivo: sigue al puntero con calma ──
+  if (!quieto && matchMedia('(pointer: fine)').matches) {
+    let raf;
+    addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        document.body.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+        document.body.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
