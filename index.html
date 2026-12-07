@@ -287,6 +287,20 @@ body::after {
 .meta-txt { font: 600 13px/1.35 var(--font-body); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 .meta-txt b { display: block; font: 500 15px/1.3 var(--font-display); color: var(--tinta); }
 
+.meta.logrado { position: relative; }
+.meta.logrado .avance { stroke: var(--ambar); }
+.meta.logrado::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: latido-meta 1.6s var(--ease-out) 2.2s 3 both;
+}
+@keyframes latido-meta {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ambar) 55%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+
 /* ── Modo TV (?tv): sólo lo esencial, más grande, sin cursor ─────────────── */
 body.tv { cursor: none; }
 body.tv .plataformas, body.tv .evolucion, body.tv .pie { display: none; }
@@ -734,7 +748,15 @@ body.tv .tv-cifras { display: flex; }
   // ── Próximo hito: la siguiente cifra redonda (500, 1.000, 2.500, 5.000…) ──
   const hitos = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
   const hito = hitos.find((h) => h > total);
-  if (hito) {
+  // ¿Se cruzó un hito desde el registro anterior? Entonces se celebra (con calma).
+  const prevTotal = hist.length > 1 ? hist.at(-2).facebook + hist.at(-2).instagram : null;
+  const logrado = prevTotal != null ? [...hitos].reverse().find((h) => h <= total && h > prevTotal) : null;
+  if (logrado) {
+    $('meta').hidden = false;
+    $('meta').classList.add('logrado');
+    $('meta-txt').innerHTML = `<b>¡${fmt.format(logrado)} alcanzados!</b>${hito ? `Siguiente meta: ${fmt.format(hito)}` : 'Gracias, comunidad'}`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('meta-avance').style.strokeDashoffset = 0; }));
+  } else if (hito) {
     $('meta').hidden = false;
     $('meta-txt').innerHTML = `<b>Próxima meta: ${fmt.format(hito)}</b>${hito - total === 1 ? 'Falta 1 seguidor' : `Faltan ${fmt.format(hito - total)} seguidores`} · ${Math.floor((total / hito) * 100)} %`;
     requestAnimationFrame(() => requestAnimationFrame(() => {
