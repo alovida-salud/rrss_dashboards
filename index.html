@@ -338,7 +338,7 @@ body.tv .tv-cifras { display: flex; }
   width: 80%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--serie) 16%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--serie) 9%, transparent), transparent);
   z-index: -1;
   transition: transform .8s var(--ease-out);
 }
@@ -767,6 +767,7 @@ body.tv .tv-cifras { display: flex; }
   function delta(el, ahora, antes, desde) {
     if (antes == null) return;
     const d = ahora - antes;
+    if (d === 0) return;
     el.hidden = false;
     el.dataset.signo = d > 0 ? '+' : d < 0 ? '-' : '0';
     el.textContent = (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt.format(Math.abs(d));
@@ -822,9 +823,12 @@ body.tv .tv-cifras { display: flex; }
     const pts = hist.map((p) => ({ f: new Date(p.fecha + 'T12:00:00'), t: p.facebook + p.instagram, ig: p.instagram, fb: p.facebook }));
     const maxV = Math.max(...pts.map((p) => p.t));
     const minV = Math.min(...pts.map((p) => p.ig));
-    const paso = Math.pow(10, Math.floor(Math.log10(Math.max(1, maxV - minV)))) || 1;
-    const y0 = Math.max(0, Math.floor(minV / paso) * paso - paso);
-    const y1 = Math.ceil(maxV / paso) * paso + (paso / 2);
+    // Escala «bonita»: pasos de 1, 2, 2,5 o 5 × 10ⁿ, con 3–5 líneas guía.
+    const bruto = Math.max(1, (maxV - minV) / 3);
+    const mag = Math.pow(10, Math.floor(Math.log10(bruto)));
+    const paso = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((v) => v >= bruto);
+    const y0 = Math.max(0, Math.floor(minV / paso) * paso);
+    const y1 = Math.ceil(maxV / paso) * paso;
     const x = (i) => m.l + (pts.length === 1 ? iw / 2 : (i / (pts.length - 1)) * iw);
     const y = (v) => m.t + ih - ((v - y0) / (y1 - y0)) * ih;
 
@@ -835,8 +839,7 @@ body.tv .tv-cifras { display: flex; }
     el('stop', { offset: 1, 'stop-color': 'var(--aguamarina)', 'stop-opacity': 0 }, lg);
 
     // Ejes: 4 líneas guía con etiquetas
-    for (let k = 0; k <= 3; k++) {
-      const v = y0 + ((y1 - y0) * k) / 3;
+    for (let v = y0; v <= y1 + paso / 2; v += paso) {
       el('line', { class: 'eje', x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
       const t = el('text', { class: 'etq', x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end' }, svg);
       t.textContent = fmt.format(Math.round(v));
@@ -883,7 +886,7 @@ body.tv .tv-cifras { display: flex; }
       globo.innerHTML = `<b>${fmt.format(p.t)}</b>${fechaCorta.format(p.f)} · FB ${fmt.format(p.fb)} · IG ${fmt.format(p.ig)}`;
       const gx = Math.max(80, Math.min(W - 80, x(i)));
       globo.style.left = gx + 'px';
-      globo.style.top = (y(p.t) - 38) + 'px';
+      globo.style.top = Math.max(-8, y(p.t) - 58) + 'px';
       globo.classList.add('visible');
     };
     const salir = () => { guia.style.opacity = 0; mh.style.opacity = 0; globo.classList.remove('visible'); };
