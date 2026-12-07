@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AloVida · Comunidad en redes</title>
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Cuántas personas siguen a AloVida en Facebook e Instagram, actualizado cada día.">
+<meta property="og:title" content="AloVida · Comunidad en redes">
+<meta property="og:description" content="Cuántas personas siguen a AloVida en Facebook e Instagram, actualizado cada día.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#052232" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/alovida-logo.svg" type="image/svg+xml">
@@ -667,7 +672,10 @@ body.tv .tv-cifras { display: flex; }
   </footer>
 </div>
 
-<script src="datos.js"></script>
+<script>
+  // Siempre la versión más reciente de los datos (GitHub Pages cachea 10 min).
+  document.write('<script src="datos.js?t=' + Date.now() + '"><\/script>');
+</script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
