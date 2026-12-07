@@ -511,7 +511,14 @@ body.tv .tv-cifras { display: flex; }
   .grafico { height: 180px; }
   .pulso { height: 56px; }
   .ir { opacity: 1; transform: none; }
+  .total { font-size: clamp(96px, 31vw, 150px); }
+  .heroe { padding-top: 48px; }
+  .plataformas { margin-top: 40px; }
+  .estado { padding: 8px 12px 8px 10px; }
+  .estado .largo { display: none; }
 }
+.estado .corto { display: none; }
+@media (max-width: 760px) { .estado .corto { display: inline; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
@@ -781,7 +788,9 @@ body.tv .tv-cifras { display: flex; }
     else if (min < 60) txt = 'Actualizado ' + relativa.format(-min, 'minute');
     else if (min < 60 * 24) txt = 'Actualizado ' + relativa.format(-Math.round(min / 60), 'hour');
     else txt = 'Actualizado ' + relativa.format(-Math.round(min / 1440), 'day');
-    $('estado-texto').textContent = txt;
+    const corto = min < 1 ? 'Recién' : min < 60 ? `Hace ${min} min` : min < 1440 ? `Hace ${Math.round(min / 60)} h` : `Hace ${Math.round(min / 1440)} d`;
+    $('estado-texto').innerHTML = `<span class="largo">${txt}</span><span class="corto">${corto}</span>`;
+    $('estado').title = txt;
     if (min > 60 * 36) $('estado').dataset.viejo = ''; else delete $('estado').dataset.viejo;
   }
   pintarEstado();
