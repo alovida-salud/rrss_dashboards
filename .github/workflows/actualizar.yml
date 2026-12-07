@@ -12,19 +12,23 @@ concurrency:
   group: actualizar-seguidores
   cancel-in-progress: false
 
+# Sin acciones de terceros: sólo git y el Node que ya trae ubuntu-latest.
 jobs:
   actualizar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Descargar el repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
       - name: Leer Meta Graph API
+        working-directory: repo
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
-        run: node scripts/actualizar.mjs
+        run: node --version && node scripts/actualizar.mjs
       - name: Guardar instantánea
+        working-directory: repo
         run: |
           git config user.name "alovida-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
