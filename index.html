@@ -521,7 +521,7 @@ body.tv .tv-cifras { display: flex; }
 @media (max-width: 760px) { .estado .corto { display: inline; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   .punto::after { animation: none !important; }
 }
 </style>
@@ -688,6 +688,7 @@ body.tv .tv-cifras { display: flex; }
     D = { ...D, historial: h };
     const b = document.createElement('div');
     b.className = 'demo'; b.textContent = 'Vista de ejemplo · historial simulado';
+    document.querySelector('.marco').style.paddingBottom = '96px';
     document.body.append(b);
   }
 
