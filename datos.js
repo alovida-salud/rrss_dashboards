@@ -1,6 +1,6 @@
 // Generado por scripts/actualizar.mjs — no editar a mano.
 window.ALOVIDA_RRSS = {
-  "actualizado": "2026-12-07T19:00:27.629Z",
+  "actualizado": "2026-12-07T19:23:00.563Z",
   "facebook": {
     "nombre": "AloVida",
     "seguidores": 281,
