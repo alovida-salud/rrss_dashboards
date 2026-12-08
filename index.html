@@ -309,6 +309,7 @@ body::after {
 /* ── Modo TV (?tv): sólo lo esencial, más grande, sin cursor ─────────────── */
 body.tv { cursor: none; }
 body.tv .plataformas, body.tv .evolucion, body.tv .pie { display: none; }
+body.tv main { display: grid !important; }
 body.tv .marco { min-height: 100dvh; display: flex; flex-direction: column; }
 body.tv main { flex: 1; display: grid; place-items: center; }
 body.tv .heroe { padding: 0; width: 100%; }
@@ -558,6 +559,125 @@ body.tv .tv-cifras { display: flex; }
 }
 body.tv .seccion { display: none; }
 
+
+/* ── Menú de páginas ─────────────────────────────────────────────────────── */
+.menu {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: center;
+  margin: 18px calc(50% - 50vw) 0; padding: 10px 24px;
+}
+.menu::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--sup-pagina) 70%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  opacity: 0; transition: opacity var(--dur-base);
+  box-shadow: 0 1px 0 var(--filete-2);
+}
+.menu.flotando::before { opacity: 1; }
+.menu-pista {
+  display: inline-flex; gap: 2px; padding: 4px; max-width: 100%;
+  border-radius: 999px; overflow-x: auto; scrollbar-width: none;
+  background: color-mix(in srgb, var(--sup-tarjeta) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--filete-2), 0 1px 2px var(--sombra-azul-suave);
+}
+.menu-pista::-webkit-scrollbar { display: none; }
+.menu a {
+  flex: none; padding: 10px 16px; border-radius: 999px;
+  font: 700 13px/1 var(--font-body); color: var(--tinta-3); text-decoration: none; white-space: nowrap;
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base), box-shadow var(--dur-base);
+}
+.menu a:hover { color: var(--tinta); }
+.menu a[aria-current="page"] { background: var(--sup-pagina); color: var(--tinta); box-shadow: 0 1px 3px var(--sombra-azul), inset 0 0 0 1px var(--filete-2); }
+.menu a:focus-visible { outline: 2px solid var(--aguamarina-t); outline-offset: 2px; }
+.pagina { animation: pagina .45s var(--ease-out) both; }
+@keyframes pagina { from { opacity: 0; transform: translateY(8px); } }
+.seccion.primera { margin-top: clamp(32px, 5vh, 56px); }
+
+/* Barra de herramientas de publicaciones */
+.barra-herr { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.selector { display: inline-flex; align-items: center; gap: 10px; font: 700 12.5px/1 var(--font-body); color: var(--tinta-3); }
+.selector select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  padding: 10px 34px 10px 14px; border-radius: 999px; border: 0;
+  background: var(--sup-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23656768' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
+  box-shadow: inset 0 0 0 1px var(--filete-2);
+  font: 700 12.5px/1 var(--font-body); color: var(--tinta);
+}
+.selector select:focus-visible { outline: 2px solid var(--aguamarina-t); outline-offset: 2px; }
+.vacio-lista { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--tinta-3); }
+
+/* Tablas largas */
+.tabla-envoltura { padding: 18px 24px; overflow-x: auto; }
+.tabla-envoltura .tabla { min-width: 560px; }
+.ranking td:nth-child(2) a { color: var(--tinta); text-decoration: none; font-weight: 700; }
+.ranking td:nth-child(2) a:hover { color: var(--petroleo); }
+.ranking td:nth-child(2) small { display: block; color: var(--tinta-3); font-weight: 600; margin-top: 2px; max-width: 34ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ranking td:first-child { color: var(--tinta-3); }
+.vs { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; font: 700 11.5px/1 var(--font-body); }
+.vs.arriba { background: color-mix(in srgb, var(--aguamarina) 16%, transparent); color: var(--aguamarina-t); }
+.vs.abajo { background: color-mix(in srgb, var(--ambar) 18%, transparent); color: #9A5B1E; }
+.cambio-pos { color: var(--aguamarina-t) !important; font-weight: 700; }
+.cambio-neg { color: #9A5B1E !important; font-weight: 700; }
+
+/* Receta */
+.receta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; overflow: hidden; }
+.receta > div { padding: 22px 24px; }
+.receta > div + div { border-left: 1px solid var(--filete-2); }
+.receta dt { font: 700 10.5px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
+.receta dd { margin: 10px 0 0; font: 500 19px/1.25 var(--font-display); }
+.receta small { display: block; margin-top: 6px; font: 600 12px/1.4 var(--font-body); color: var(--tinta-3); }
+
+/* Detalle de publicación */
+.volver { display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(28px, 4vh, 44px); font: 700 13px/1 var(--font-body); color: var(--tinta-3); text-decoration: none; }
+.volver:hover { color: var(--tinta); }
+.volver svg { width: 16px; height: 16px; }
+.d-rejilla { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); margin-top: 22px; align-items: start; }
+.d-media { position: sticky; top: 84px; }
+.d-media .post-img { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px -30px var(--sombra-azul), inset 0 0 0 1px var(--filete-2); }
+.d-acciones { display: flex; gap: 10px; margin-top: 14px; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1;
+  padding: 12px 16px; border-radius: 14px; text-decoration: none; cursor: pointer; border: 0;
+  font: 700 13px/1 var(--font-body); color: var(--tinta); background: var(--sup-inset); box-shadow: inset 0 0 0 1px var(--filete-2);
+  transition: transform var(--dur-fast), background var(--dur-base);
+}
+.boton:hover { background: var(--filete-2); }
+.boton:active { transform: scale(.98); }
+.boton.primario { background: var(--petroleo); color: #fff; box-shadow: none; }
+.boton[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.boton svg { width: 16px; height: 16px; }
+.d-cab .sobretitulo { margin-bottom: 10px; }
+.d-cab h2 { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.d-cab p { margin: 10px 0 0; color: var(--tinta-2); font-weight: 600; font-size: 14px; }
+.d-metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.d-metricas .kpi { padding: 18px 20px; }
+.d-metricas .kpi dd { font-size: clamp(28px, 3vw, 36px); }
+.d-bloque { margin-top: 16px; }
+.d-texto { white-space: pre-line; font-size: 15px; line-height: 1.65; color: var(--tinta); }
+.d-texto .tag { color: var(--petroleo); font-weight: 700; }
+.rasgos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.rasgo { padding: 8px 11px; border-radius: 10px; background: var(--sup-inset); font: 600 12.5px/1 var(--font-body); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.rasgo b { color: var(--tinta); }
+.comparar { display: grid; gap: 14px; }
+.comparar .fila { grid-template-columns: 120px 1fr auto; }
+
+@media (max-width: 960px) {
+  .receta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .receta > div:nth-child(3) { border-left: 0; }
+  .receta > div:nth-child(n+3) { border-top: 1px solid var(--filete-2); }
+  .d-rejilla { grid-template-columns: 1fr; }
+  .d-media { position: static; max-width: 420px; }
+}
+@media (max-width: 760px) {
+  .menu { margin-top: 12px; padding: 8px 16px; }
+  .menu a { padding: 9px 13px; font-size: 12.5px; }
+  .menu-pista { justify-content: flex-start; }
+  .d-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabla-envoltura { padding: 14px 16px; }
+}
+body.tv .menu, body.tv .pagina:not([data-pagina="resumen"]) { display: none !important; }
+body.tv .pagina[data-pagina="resumen"] { display: block !important; }
+
 /* ── Evolución ───────────────────────────────────────────────────────────── */
 .evolucion {
   margin-top: 20px;
@@ -683,7 +803,18 @@ body.tv .seccion { display: none; }
     </div>
   </header>
 
+  <nav class="menu entra" style="--i:1" aria-label="Secciones">
+    <div class="menu-pista">
+      <a href="#resumen" data-ir="resumen">Resumen</a>
+      <a href="#publicaciones" data-ir="publicaciones">Publicaciones</a>
+      <a href="#funciona" data-ir="funciona">Qué funciona</a>
+      <a href="#crecimiento" data-ir="crecimiento">Crecimiento</a>
+      <a href="#audiencia" data-ir="audiencia">Audiencia</a>
+    </div>
+  </nav>
+
   <main>
+    <div class="pagina" data-pagina="resumen">
     <section class="heroe" aria-labelledby="total">
       <p class="sobretitulo entra" style="--i:1">Comunidad total</p>
       <h1 class="total entra" style="--i:2" id="total" data-valor="0">0</h1>
@@ -774,8 +905,20 @@ body.tv .seccion { display: none; }
       </a>
     </section>
 
+    <section class="seccion" aria-labelledby="l-titulo" id="sec-lecturas">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Lecturas</p>
+          <h2 id="l-titulo">Lo que dicen los números</h2>
+          <p>Conclusiones calculadas a partir de los datos de esta página. Se reescriben solas con cada actualización.</p>
+        </div>
+      </div>
+      <div class="lecturas" id="lecturas"></div>
+    </section>
+    </div>
 
-    <section class="seccion entra" style="--i:8" aria-labelledby="c-titulo" id="sec-contenido">
+    <div class="pagina" data-pagina="publicaciones" hidden>
+    <section class="seccion primera" aria-labelledby="c-titulo" id="sec-contenido">
       <div class="s-cab">
         <div>
           <p class="sobretitulo">Contenido</p>
@@ -791,17 +934,43 @@ body.tv .seccion { display: none; }
         <div>
           <p class="sobretitulo">Publicaciones</p>
           <h2 id="p-titulo">Cada publicación, una por una</h2>
-          <p>La barra compara la interacción de cada una con la mejor de la serie.</p>
+          <p>Toca una para ver su análisis completo. La barra compara su interacción con la mejor de la serie.</p>
         </div>
-        <div class="orden" role="group" aria-label="Ordenar publicaciones">
-          <button type="button" data-orden="fecha" aria-pressed="true">Recientes</button>
-          <button type="button" data-orden="er" aria-pressed="false">Mejores</button>
-        </div>
+      </div>
+      <div class="barra-herr">
+        <div class="orden" role="group" aria-label="Filtrar por formato" id="filtro-formato"></div>
+        <label class="selector"><span>Ordenar por</span>
+          <select id="orden-posts">
+            <option value="fecha">Más recientes</option>
+            <option value="er">Interacción</option>
+            <option value="likes">Me gusta</option>
+            <option value="comentarios">Comentarios</option>
+            <option value="largo">Largo del texto</option>
+          </select>
+        </label>
       </div>
       <div class="posts" id="posts"></div>
     </section>
 
-    <section class="seccion" aria-labelledby="q-titulo" id="sec-funciona">
+    <section class="seccion" aria-labelledby="r-titulo">
+      <div class="s-cab"><div>
+        <p class="sobretitulo">Ranking</p>
+        <h2 id="r-titulo">Todas contra el promedio</h2>
+        <p>«Frente al promedio» compara la interacción de cada publicación con la media de la serie.</p>
+      </div></div>
+      <div class="panel tabla-envoltura"><table class="tabla ranking" id="ranking">
+        <thead><tr><th>#</th><th>Publicación</th><th>Formato</th><th>Me gusta</th><th>Coment.</th><th>Interacción</th><th>Frente al promedio</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+    </div>
+
+    <div class="pagina" data-pagina="publicacion" hidden>
+    <article class="detalle" id="detalle" aria-live="polite"></article>
+    </div>
+
+    <div class="pagina" data-pagina="funciona" hidden>
+    <section class="seccion primera" aria-labelledby="q-titulo" id="sec-funciona">
       <div class="s-cab">
         <div>
           <p class="sobretitulo">Qué funciona</p>
@@ -815,30 +984,40 @@ body.tv .seccion { display: none; }
         <div class="panel"><h3>Hashtags</h3><p class="nota">Veces usado y me gusta promedio</p><table class="tabla" id="hashtags"><thead><tr><th>Hashtag</th><th>Usos</th><th>Me gusta</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
-
-    <section class="seccion" aria-labelledby="l-titulo" id="sec-lecturas">
-      <div class="s-cab">
-        <div>
-          <p class="sobretitulo">Lecturas</p>
-          <h2 id="l-titulo">Lo que dicen los números</h2>
-          <p>Conclusiones calculadas a partir de los datos de esta página. Se reescriben solas con cada actualización.</p>
-        </div>
+    <section class="seccion" aria-labelledby="t-titulo">
+      <div class="s-cab"><div>
+        <p class="sobretitulo">El texto</p>
+        <h2 id="t-titulo">Cómo está escrito lo que mejor funciona</h2>
+        <p>Largo, preguntas, emojis y llamados a seguir, comparados por me gusta y comentarios promedio.</p>
+      </div></div>
+      <div class="rejilla-3">
+        <div class="panel"><h3>Largo del texto</h3><p class="nota">Me gusta promedio · caracteres sin hashtags</p><div class="barras" id="por-largo"></div></div>
+        <div class="panel"><h3>Invita a comentar</h3><p class="nota">Comentarios promedio</p><div class="barras" id="por-pregunta"></div></div>
+        <div class="panel"><h3>Emojis</h3><p class="nota">Me gusta promedio</p><div class="barras" id="por-emojis"></div></div>
       </div>
-      <div class="lecturas" id="lecturas"></div>
     </section>
 
-    <section class="seccion" aria-labelledby="a-titulo" id="sec-audiencia">
-      <div class="s-cab">
-        <div>
-          <p class="sobretitulo">Alcance y audiencia</p>
-          <h2 id="a-titulo">A quién llega el contenido</h2>
-          <p id="a-bajada"></p>
-        </div>
-      </div>
-      <div id="audiencia"></div>
+    <section class="seccion" aria-labelledby="re-titulo">
+      <div class="s-cab"><div>
+        <p class="sobretitulo">Receta</p>
+        <h2 id="re-titulo">La combinación que mejor viene funcionando</h2>
+        <p id="receta-nota"></p>
+      </div></div>
+      <div class="panel receta" id="receta"></div>
+    </section>
+    </div>
+
+    <div class="pagina" data-pagina="crecimiento" hidden>
+    <section class="seccion primera" aria-labelledby="g-titulo">
+      <div class="s-cab"><div>
+        <p class="sobretitulo">Crecimiento</p>
+        <h2 id="g-titulo">Cómo crece la comunidad</h2>
+        <p id="g-bajada">Un registro por día desde la primera actualización.</p>
+      </div></div>
+      <dl class="kpis" id="kpis-crec"></dl>
     </section>
 
-    <section class="evolucion seccion" style="margin-top:20px" aria-labelledby="e-titulo">
+    <section class="evolucion" style="margin-top:16px" aria-labelledby="e-titulo">
       <div class="e-cab">
         <h2 id="e-titulo">Evolución</h2>
         <p id="e-resumen"></p>
@@ -849,6 +1028,31 @@ body.tv .seccion { display: none; }
         <span><i class="ig"></i>Instagram</span>
       </div>
     </section>
+
+    <section class="seccion" aria-labelledby="h-titulo">
+      <div class="s-cab"><div>
+        <p class="sobretitulo">Registro</p>
+        <h2 id="h-titulo">Día por día</h2>
+      </div></div>
+      <div class="panel tabla-envoltura"><table class="tabla" id="tabla-hist">
+        <thead><tr><th>Fecha</th><th>Facebook</th><th>Instagram</th><th>Total</th><th>Cambio</th><th>Hablando de esto</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+    </div>
+
+    <div class="pagina" data-pagina="audiencia" hidden>
+    <section class="seccion primera" aria-labelledby="a-titulo" id="sec-audiencia">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Alcance y audiencia</p>
+          <h2 id="a-titulo">A quién llega el contenido</h2>
+          <p id="a-bajada"></p>
+        </div>
+      </div>
+      <div id="audiencia"></div>
+    </section>
+    </div>
   </main>
 
   <footer class="pie entra" style="--i:9">
@@ -1020,6 +1224,7 @@ body.tv .seccion { display: none; }
   //  ANÁLISIS DE CONTENIDO
   // ════════════════════════════════════════════════════════════════════════
   const posts = (D.publicaciones ?? []).map((p) => ({ ...p, f: new Date(p.fecha) }));
+  let renderDetalle = () => false;
   const seg = Math.max(1, ig);
   const zona = 'America/La_Paz';
   const diaSem = new Intl.DateTimeFormat('es-BO', { weekday: 'short', timeZone: zona });
@@ -1036,6 +1241,9 @@ body.tv .seccion { display: none; }
     p.er = p.inter / seg;
     p.dow = new Date(p.f.toLocaleString('en-US', { timeZone: zona })).getDay(); // 0 = domingo, hora de Bolivia
     p.hora = Number(horaFmt.format(p.f));
+    p.emojis = (p.texto.match(/\p{Extended_Pictographic}/gu) ?? []).length;
+    p.palabras = p.texto.replace(/#[\p{L}\p{N}_]+/gu, '').trim().split(/\s+/).filter(Boolean).length;
+    p.pideSeguir = /segu[ií]nos|seguí|síguenos/i.test(p.texto);
   });
   const n = posts.length;
   const preliminar = n < 12;
@@ -1064,36 +1272,55 @@ body.tv .seccion { display: none; }
     const mejor = posts.reduce((a, b) => (b.er > a.er ? b : a));
     const icoLike = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
     const icoCom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>';
-    function pintarPosts(orden) {
-      const lista = [...posts].sort(orden === 'er' ? (a, b) => b.er - a.er : (a, b) => b.f - a.f);
-      $('posts').innerHTML = lista.map((p) => {
-        const tipo = nombreFormato[p.formato] ?? p.formato;
-        const extra = p.insights ? `<div class="post-extra"><span>Alcance ${fmt.format(p.insights.reach ?? 0)}</span><span>Guardados ${fmt.format(p.insights.saved ?? 0)}</span><span>Compartidos ${fmt.format(p.insights.shares ?? 0)}</span></div>` : '';
-        const resumen = esc((p.texto.split('\n')[0] || '').slice(0, 90));
-        return `<a class="post" href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="${tipo} del ${fechaPost.format(p.f)}: ${fmt.format(p.likes)} me gusta, ${fmt.format(p.comentarios)} comentarios. ${resumen}">
-          <div class="post-img">
-            ${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
-            <span class="sin-img">Ver en Instagram</span>
-            <span class="chip">${tipo}${p.laminas > 1 ? ` · ${p.laminas}` : ''}</span>
-            ${p === mejor && n > 1 ? '<span class="chip top">Mejor</span>' : ''}
+    const tarjetaPost = (p) => {
+      const tipo = nombreFormato[p.formato] ?? p.formato;
+      const extra = p.insights ? `<div class="post-extra"><span>Alcance ${fmt.format(p.insights.reach ?? 0)}</span><span>Guardados ${fmt.format(p.insights.saved ?? 0)}</span></div>` : '';
+      const resumen = esc((p.texto.split('\n')[0] || '').slice(0, 90));
+      return `<a class="post" href="#p/${p.id}" aria-label="${tipo} del ${fechaPost.format(p.f)}: ${fmt.format(p.likes)} me gusta, ${fmt.format(p.comentarios)} comentarios. ${resumen}">
+        <div class="post-img">
+          ${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+          <span class="sin-img">Sin vista previa</span>
+          <span class="chip">${tipo}${p.laminas > 1 ? ` · ${p.laminas}` : ''}</span>
+          ${p === mejor && n > 1 ? '<span class="chip top">Mejor</span>' : ''}
+        </div>
+        <div class="post-cuerpo">
+          <div class="post-fecha">${diaSem.format(p.f)} ${fechaPost.format(p.f)} · ${horaMin.format(p.f)}</div>
+          <div class="post-nums"><span>${icoLike}${fmt.format(p.likes)}</span><span>${icoCom}${fmt.format(p.comentarios)}</span></div>
+          <div class="er">
+            <div class="er-barra"><i style="transform:scaleX(${maxEr ? p.er / maxEr : 0})"></i></div>
+            <div class="er-txt"><span>Interacción</span><b>${pct1.format(p.er)}</b></div>
           </div>
-          <div class="post-cuerpo">
-            <div class="post-fecha">${diaSem.format(p.f)} ${fechaPost.format(p.f)} · ${horaMin.format(p.f)}</div>
-            <div class="post-nums"><span>${icoLike}${fmt.format(p.likes)}</span><span>${icoCom}${fmt.format(p.comentarios)}</span></div>
-            <div class="er">
-              <div class="er-barra"><i style="transform:scaleX(${maxEr ? p.er / maxEr : 0})"></i></div>
-              <div class="er-txt"><span>Interacción</span><b>${pct1.format(p.er)}</b></div>
-            </div>
-            ${extra}
-          </div>
-        </a>`;
-      }).join('');
+          ${extra}
+        </div>
+      </a>`;
+    };
+    const estado = { formato: 'todos', orden: 'fecha' };
+    const criterios = { fecha: (a, b) => b.f - a.f, er: (a, b) => b.er - a.er, likes: (a, b) => b.likes - a.likes, comentarios: (a, b) => b.comentarios - a.comentarios, largo: (a, b) => b.largo - a.largo };
+    function pintarPosts() {
+      const lista = posts.filter((p) => estado.formato === 'todos' || p.formato === estado.formato).sort(criterios[estado.orden]);
+      $('posts').innerHTML = lista.length ? lista.map(tarjetaPost).join('') : '<p class="vacio-lista">No hay publicaciones de este formato.</p>';
     }
-    pintarPosts('fecha');
-    document.querySelectorAll('.orden button').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.orden button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      pintarPosts(b.dataset.orden);
-    }));
+    const formatosPresentes = [...new Set(posts.map((p) => p.formato))];
+    $('filtro-formato').innerHTML = [['todos', `Todas · ${n}`], ...formatosPresentes.map((f) => [f, `${nombreFormato[f] ?? f} · ${posts.filter((p) => p.formato === f).length}`])]
+      .map(([v, t], i) => `<button type="button" data-formato="${v}" aria-pressed="${i === 0}">${t}</button>`).join('');
+    $('filtro-formato').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      estado.formato = b.dataset.formato;
+      $('filtro-formato').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pintarPosts();
+    });
+    $('orden-posts').addEventListener('change', (e) => { estado.orden = e.target.value; pintarPosts(); });
+    pintarPosts();
+
+    // ── Ranking contra el promedio ──
+    const erMedia = prom(posts.map((p) => p.er));
+    $('ranking').querySelector('tbody').innerHTML = [...posts].sort((a, b) => b.er - a.er).map((p, i) => {
+      const rel = erMedia ? p.er / erMedia - 1 : 0;
+      const primera = esc((p.texto.split('\n')[0] || '').slice(0, 60));
+      return `<tr><td>${i + 1}</td><td><a href="#p/${p.id}">${fechaPost.format(p.f)}</a><small>${primera}</small></td><td>${nombreFormato[p.formato] ?? p.formato}</td><td>${fmt.format(p.likes)}</td><td>${fmt.format(p.comentarios)}</td><td>${pct1.format(p.er)}</td><td><span class="vs ${rel >= 0 ? 'arriba' : 'abajo'}">${rel >= 0 ? '+' : '−'}${pct.format(Math.abs(rel))}</span></td></tr>`;
+    }).join('');
+
+
 
     // ── Qué funciona ──
     $('q-nota').textContent = preliminar
@@ -1128,6 +1355,118 @@ body.tv .seccion { display: none; }
     posts.forEach((p) => p.hashtags.forEach((h) => tags.set(h, [...(tags.get(h) ?? []), p.likes])));
     const filasTag = [...tags.entries()].map(([h, l]) => ({ h, n: l.length, v: prom(l) })).sort((a, b) => b.n - a.n || b.v - a.v).slice(0, 8);
     $('hashtags').querySelector('tbody').innerHTML = filasTag.map((t) => `<tr><td>${esc(t.h)}</td><td>${t.n}</td><td>${fmt1.format(t.v)}</td></tr>`).join('');
+
+    // ── Texto: largo, preguntas, emojis ──
+    const filasDe = (cont, grupos, campo, unidad = '') => {
+      const vals = grupos.map((g) => ({ ...g, v: prom(g.l.map((p) => p[campo])) })).filter((g) => g.l.length);
+      const m = Math.max(...vals.map((g) => g.v), 1);
+      const top = Math.max(...vals.map((g) => g.v));
+      $(cont).innerHTML = vals.map((g) => `<div class="fila ${g.v === top && vals.length > 1 ? 'mejor' : ''}"><span>${g.k}<small>${g.l.length} ${g.l.length === 1 ? 'publicación' : 'publicaciones'}</small></span><span class="pista"><i data-x="${g.v / m}"></i></span><span class="val">${fmt1.format(g.v)}${unidad}</span></div>`).join('');
+      return vals.sort((a, b) => b.v - a.v)[0];
+    };
+    const mejLargo = filasDe('por-largo', [
+      { k: 'Corto', l: posts.filter((p) => p.largo < 200) },
+      { k: 'Medio', l: posts.filter((p) => p.largo >= 200 && p.largo < 400) },
+      { k: 'Largo', l: posts.filter((p) => p.largo >= 400) },
+    ], 'likes');
+    const mejPreg = filasDe('por-pregunta', [
+      { k: 'Con pregunta', l: posts.filter((p) => p.pregunta) },
+      { k: 'Sin pregunta', l: posts.filter((p) => !p.pregunta) },
+    ], 'comentarios');
+    const mejEmoji = filasDe('por-emojis', [
+      { k: '0–2 emojis', l: posts.filter((p) => p.emojis <= 2) },
+      { k: '3–5 emojis', l: posts.filter((p) => p.emojis >= 3 && p.emojis <= 5) },
+      { k: '6 o más', l: posts.filter((p) => p.emojis >= 6) },
+    ], 'likes');
+
+    // ── Receta: lo mejor de cada dimensión ──
+    const nombresDiaLargo = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const franjaMejor = franjas.map(([nom, a, b]) => ({ nom, l: posts.filter((p) => p.hora >= a && p.hora < b) })).filter((x) => x.l.length).map((x) => ({ ...x, v: prom(x.l.map((p) => p.likes)) })).sort((a, b) => b.v - a.v)[0];
+    $('receta-nota').textContent = preliminar ? `Sale de ${n} publicaciones: sirve para decidir qué probar después, no como regla fija.` : `Calculado sobre ${n} publicaciones.`;
+    $('receta').innerHTML = [
+      ['Formato', fmts[0]?.k ?? '—', fmts[0] ? `${fmt1.format(fmts[0].likes)} me gusta promedio` : ''],
+      ['Día y franja', `${mejorDia ? nombresDiaLargo[mejorDia.d] : '—'}${franjaMejor ? `, ${franjaMejor.nom.toLowerCase()}` : ''}`, mejorDia ? `${fmt1.format(mejorDia.v)} me gusta promedio ese día` : ''],
+      ['Largo del texto', mejLargo?.k ?? '—', mejLargo ? `${fmt1.format(mejLargo.v)} me gusta promedio` : ''],
+      ['Para conversar', mejPreg?.k ?? '—', mejPreg ? `${fmt1.format(mejPreg.v)} comentarios promedio` : ''],
+    ].map(([t, v, s2]) => `<div><dt>${t}</dt><dd>${v}</dd><small>${s2}</small></div>`).join('');
+    void mejEmoji;
+
+
+    // ── Detalle de una publicación (#p/ID) ──
+    const flecha = (dir) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir === 'izq' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'}"/></svg>`;
+    const porFecha = [...posts].sort((a, b) => a.f - b.f);
+    const porEr = [...posts].sort((a, b) => b.er - a.er);
+    const likesMedia = prom(posts.map((p) => p.likes));
+    const comMedia = prom(posts.map((p) => p.comentarios));
+    const relTxt = (v, m) => { if (!m) return ''; const r = v / m - 1; return `<span class="vs ${r >= 0 ? 'arriba' : 'abajo'}">${r >= 0 ? '+' : '−'}${pct.format(Math.abs(r))} vs. promedio</span>`; };
+    renderDetalle = (id) => {
+      const p = posts.find((x) => x.id === id);
+      if (!p) return false;
+      const i = porFecha.indexOf(p);
+      const ant = porFecha[i - 1], sig = porFecha[i + 1];
+      const puesto = porEr.indexOf(p) + 1;
+      const tipo = nombreFormato[p.formato] ?? p.formato;
+      const titulo = (p.texto.split('\n')[0] || tipo).replace(/#[\p{L}\p{N}_]+/gu, '').trim();
+      const textoHtml = esc(p.texto).replace(/#[\p{L}\p{N}_]+/gu, (t) => `<span class="tag">${t}</span>`);
+      const diasAntes = ant ? Math.round((p.f - ant.f) / 864e5 * 10) / 10 : null;
+      const ins = p.insights;
+      const metr = [
+        ['Me gusta', fmt.format(p.likes), relTxt(p.likes, likesMedia)],
+        ['Comentarios', fmt.format(p.comentarios), relTxt(p.comentarios, comMedia)],
+        ['Interacción', pct1.format(p.er), `puesto ${puesto} de ${n}`],
+        ...(ins ? [['Alcance', fmt.format(ins.reach ?? 0), 'cuentas únicas'], ['Guardados', fmt.format(ins.saved ?? 0), ''], ['Compartidos', fmt.format(ins.shares ?? 0), '']] : []),
+        ...(ins?.views != null ? [['Vistas', fmt.format(ins.views), '']] : []),
+      ];
+      const maxL = Math.max(p.likes, likesMedia, mejor.likes, 1);
+      $('detalle').innerHTML = `
+        <a class="volver" href="#publicaciones">${flecha('izq')}Publicaciones</a>
+        <div class="d-rejilla">
+          <div class="d-media">
+            <div class="post-img">
+              ${p.imagen ? `<img src="${esc(p.imagen)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+              <span class="sin-img">Sin vista previa</span>
+              <span class="chip">${tipo}${p.laminas > 1 ? ` · ${p.laminas} láminas` : ''}</span>
+              ${p === mejor && n > 1 ? '<span class="chip top">Mejor</span>' : ''}
+            </div>
+            <div class="d-acciones">
+              <a class="boton" href="${ant ? `#p/${ant.id}` : '#'}" aria-disabled="${!ant}" aria-label="Publicación anterior">${flecha('izq')}Anterior</a>
+              <a class="boton" href="${sig ? `#p/${sig.id}` : '#'}" aria-disabled="${!sig}" aria-label="Publicación siguiente">Siguiente${flecha('der')}</a>
+            </div>
+            <div class="d-acciones"><a class="boton primario" href="${esc(p.enlace)}" target="_blank" rel="noopener">Abrir en Instagram</a></div>
+          </div>
+          <div>
+            <header class="d-cab">
+              <p class="sobretitulo">${tipo} · ${diaSem.format(p.f)} ${fechaPost.format(p.f)} · ${horaMin.format(p.f)}</p>
+              <h2>${esc(titulo.slice(0, 120)) || tipo}</h2>
+              <p>Puesto ${puesto} de ${n} por interacción${diasAntes != null ? ` · ${fmt1.format(diasAntes)} ${diasAntes === 1 ? 'día' : 'días'} después de la anterior` : ' · la primera de la serie'}</p>
+            </header>
+            <dl class="d-metricas">${metr.map(([t, v, s2]) => `<div class="panel kpi"><dt>${t}</dt><dd>${v}</dd><div class="kpi-pie">${s2}</div></div>`).join('')}</dl>
+            <div class="panel d-bloque">
+              <h3>Me gusta, en contexto</h3><p class="nota">Esta publicación frente al promedio y a la mejor de la serie</p>
+              <div class="barras comparar">
+                <div class="fila mejor"><span>Esta</span><span class="pista"><i data-x="${p.likes / maxL}"></i></span><span class="val">${fmt.format(p.likes)}</span></div>
+                <div class="fila"><span>Promedio</span><span class="pista"><i data-x="${likesMedia / maxL}"></i></span><span class="val">${fmt1.format(likesMedia)}</span></div>
+                ${p !== mejor ? `<div class="fila"><span>La mejor</span><span class="pista"><i data-x="${mejor.likes / maxL}"></i></span><span class="val">${fmt.format(mejor.likes)}</span></div>` : ''}
+              </div>
+            </div>
+            <div class="panel d-bloque">
+              <h3>El texto</h3>
+              <div class="rasgos">
+                <span class="rasgo"><b>${fmt.format(p.largo)}</b> caracteres</span>
+                <span class="rasgo"><b>${fmt.format(p.palabras)}</b> palabras</span>
+                <span class="rasgo"><b>${p.emojis}</b> emojis</span>
+                <span class="rasgo"><b>${p.hashtags.length}</b> hashtags</span>
+                <span class="rasgo">Pregunta: <b>${p.pregunta ? 'sí' : 'no'}</b></span>
+                <span class="rasgo">Pide seguir: <b>${p.pideSeguir ? 'sí' : 'no'}</b></span>
+              </div>
+              <p class="d-texto" style="margin-top:18px">${textoHtml || '<em>Sin texto</em>'}</p>
+            </div>
+          </div>
+        </div>`;
+      $('detalle').querySelectorAll('.pista i').forEach((el) => requestAnimationFrame(() => (el.style.transform = `scaleX(${el.dataset.x})`)));
+      document.title = `${tipo} del ${fechaPost.format(p.f)} · AloVida`;
+      return true;
+    };
 
     // ── Lecturas automáticas (reglas simples y honestas) ──
     const L = [];
@@ -1208,6 +1547,35 @@ body.tv .seccion { display: none; }
   }), { threshold: .3 }) : null;
   document.querySelectorAll('.barras').forEach((b) => io ? io.observe(b) : b.querySelectorAll('.pista i').forEach((i) => (i.style.transform = `scaleX(${i.dataset.x})`)));
 
+
+  // ── Crecimiento ──
+  (function crecimiento() {
+    const H = hist.map((p) => ({ ...p, t: p.facebook + p.instagram, f: new Date(p.fecha + 'T12:00:00') }));
+    const ult = H.at(-1), pri = H[0];
+    const desde = (dias) => { const lim = new Date(ult.f); lim.setDate(lim.getDate() - dias); const base = [...H].reverse().find((p) => p.f <= lim); return base ? ult.t - base.t : null; };
+    const d7 = H.length > 1 ? desde(7) : null, d30 = H.length > 1 ? desde(30) : null;
+    const diasTot = Math.max(0, Math.round((ult.f - pri.f) / 864e5));
+    const ritmo = diasTot > 0 ? (ult.t - pri.t) / diasTot : null;
+    const prox = hitos.find((h) => h > ult.t);
+    let proy = '—', proyPie = 'Hacen falta al menos 7 días de registro';
+    if (ritmo && ritmo > 0 && diasTot >= 7 && prox) {
+      const f = new Date(); f.setDate(f.getDate() + Math.ceil((prox - ult.t) / ritmo));
+      proy = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short' }).format(f); proyPie = `para llegar a ${fmt.format(prox)} al ritmo actual`;
+    } else if (diasTot > 0 && diasTot < 7) proyPie = `Con ${diasTot} ${diasTot === 1 ? 'día' : 'días'} de registro todavía no es confiable`;
+    const signo = (v) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt.format(Math.abs(v))}`;
+    $('kpis-crec').innerHTML = [
+      ['Últimos 7 días', signo(d7), d7 == null ? 'Aparece con más registros' : 'seguidores nuevos (FB + IG)'],
+      ['Últimos 30 días', signo(d30), d30 == null ? 'Aparece con más registros' : 'seguidores nuevos (FB + IG)'],
+      ['Ritmo diario', ritmo != null ? fmt1.format(ritmo) : '—', ritmo != null ? `promedio desde el ${fechaCorta.format(pri.f)}` : 'Aparece con el segundo registro'],
+      ['Próxima meta', proy, proyPie],
+    ].map(([t, v, p2]) => `<div class="panel kpi"><dt>${t}</dt><dd>${v}</dd><div class="kpi-pie">${p2}</div></div>`).join('');
+    $('g-bajada').textContent = H.length > 1 ? `${H.length} registros, del ${fechaCorta.format(pri.f)} al ${fechaCorta.format(ult.f)}.` : 'Un registro por día. El primero es de hoy: la curva se dibuja con los siguientes.';
+    $('tabla-hist').querySelector('tbody').innerHTML = [...H].reverse().map((p, i, arr) => {
+      const prev = arr[i + 1]; const d = prev ? p.t - prev.t : null;
+      return `<tr><td>${fechaCorta.format(p.f)}</td><td>${fmt.format(p.facebook)}</td><td>${fmt.format(p.instagram)}</td><td><b>${fmt.format(p.t)}</b></td><td class="${d > 0 ? 'cambio-pos' : d < 0 ? 'cambio-neg' : ''}">${d == null ? '—' : signo(d)}</td><td>${p.hablando != null ? fmt.format(p.hablando) : '—'}</td></tr>`;
+    }).join('');
+  })();
+
   // ── Gráfico de evolución (SVG a mano, sin librerías) ──
   const NS = 'http://www.w3.org/2000/svg';
   const g = $('grafico');
@@ -1277,7 +1645,7 @@ body.tv .seccion { display: none; }
     el('path', { class: 'area', d: `${dT} L${x(pts.length - 1)} ${m.t + ih} L${x(0)} ${m.t + ih} Z` }, svg);
     el('path', { class: 'linea l-ig', d: curva(pts.map((p) => p.ig)) }, svg);
     const lt = el('path', { class: 'linea l-total', d: dT, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': quieto ? 0 : 1 }, svg);
-    if (!quieto) lt.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1400, delay: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    if (!quieto) lt.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1200, delay: ir.ya ? 120 : 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
     el('circle', { class: 'ultimo', cx: x(pts.length - 1), cy: y(pts.at(-1).t), r: 5 }, svg);
 
     // Inspección con puntero / dedo
@@ -1311,6 +1679,36 @@ body.tv .seccion { display: none; }
   }
   dibujar();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(dibujar, 120); });
+
+  // ── Enrutador por dirección: #resumen, #publicaciones, #p/<id>, … ──
+  const paginas = ['resumen', 'publicaciones', 'funciona', 'crecimiento', 'audiencia'];
+  const titulos = { resumen: 'Comunidad en redes', publicaciones: 'Publicaciones', funciona: 'Qué funciona', crecimiento: 'Crecimiento', audiencia: 'Audiencia' };
+  function ir() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let pag = paginas.includes(h) ? h : 'resumen';
+    if (h.startsWith('p/') && renderDetalle(h.slice(2))) pag = 'publicacion';
+    document.querySelectorAll('.pagina').forEach((el) => {
+      const activa = el.dataset.pagina === pag;
+      if (activa && el.hidden) { el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+      else if (!activa) el.hidden = true;
+    });
+    document.querySelectorAll('.menu a').forEach((a) => {
+      const act = a.dataset.ir === pag || (pag === 'publicacion' && a.dataset.ir === 'publicaciones');
+      a.toggleAttribute('aria-current', act); if (act) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    });
+    if (pag !== 'publicacion') document.title = `AloVida · ${titulos[pag]}`;
+    if (pag === 'crecimiento') dibujar();
+    document.querySelectorAll(`[data-pagina="${pag}"] .barras`).forEach((b) => io ? io.observe(b) : null);
+    if (ir.ya) window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+    ir.ya = true;
+  }
+  addEventListener('hashchange', ir);
+  ir();
+  // El menú gana fondo translúcido al despegarse del borde superior.
+  const menu = document.querySelector('.menu');
+  const marcarMenu = () => menu.classList.toggle('flotando', menu.getBoundingClientRect().top <= 0 && scrollY > 40);
+  addEventListener('scroll', marcarMenu, { passive: true }); marcarMenu();
+
 
   // ── Fondo vivo: sigue al puntero con calma ──
   if (!quieto && matchMedia('(pointer: fine)').matches) {

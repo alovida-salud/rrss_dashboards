@@ -56,7 +56,8 @@ async function opcional(clave, fn) {
 }
 
 const ahora = new Date();
-const hoy = ahora.toISOString().slice(0, 10);
+// Fecha del registro en hora de Bolivia (no UTC): a las 21:00 en Santa Cruz ya es «mañana» en UTC.
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/La_Paz' }).format(ahora);
 const hace = (dias) => Math.floor((Date.now() - dias * 864e5) / 1000);
 const suma = (serie) => (serie ?? []).reduce((a, p) => a + (typeof p.value === 'number' ? p.value : 0), 0);
 
