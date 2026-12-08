@@ -437,6 +437,127 @@ body.tv .tv-cifras { display: flex; }
 .dato dt { font: 700 10.5px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
 .dato dd { margin: 8px 0 0; font: 500 20px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--tinta); }
 
+
+/* ── Secciones de análisis ───────────────────────────────────────────────── */
+.seccion { margin-top: clamp(56px, 9vh, 96px); }
+.s-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 22px; }
+.s-cab .sobretitulo { margin-bottom: 8px; }
+.s-cab h2 { margin: 0; font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--font-display); letter-spacing: -.02em; }
+.s-cab p { margin: 6px 0 0; max-width: 60ch; color: var(--tinta-2); font-size: 15px; text-wrap: pretty; }
+.panel {
+  padding: 26px 28px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--sup-tarjeta) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px var(--filete-2), 0 1px 2px var(--sombra-azul-suave), 0 18px 48px -24px var(--sombra-azul);
+}
+.panel h3 { margin: 0 0 4px; font: 500 16px/1.3 var(--font-display); }
+.panel .nota { margin: 0 0 18px; font: 600 12.5px/1.4 var(--font-body); color: var(--tinta-3); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { padding: 22px 24px; }
+.kpi dt { font: 700 10.5px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
+.kpi dd { margin: 14px 0 0; font: 600 clamp(32px, 3.4vw, 42px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kpi dd small { font: 600 15px var(--font-body); letter-spacing: 0; color: var(--tinta-3); margin-left: 4px; }
+.kpi .kpi-pie { margin-top: 10px; font: 600 12.5px/1.4 var(--font-body); color: var(--tinta-3); }
+
+/* Publicaciones */
+.orden { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--sup-inset); box-shadow: inset 0 0 0 1px var(--filete-2); }
+.orden button {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px;
+  font: 700 12.5px/1 var(--font-body); color: var(--tinta-3);
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base);
+}
+.orden button[aria-pressed="true"] { background: var(--sup-pagina); color: var(--tinta); box-shadow: 0 1px 3px var(--sombra-azul); }
+.orden button:focus-visible { outline: 2px solid var(--aguamarina-t); outline-offset: 2px; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.post {
+  position: relative; display: flex; flex-direction: column;
+  border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit;
+  background: color-mix(in srgb, var(--sup-tarjeta) 82%, transparent);
+  box-shadow: inset 0 0 0 1px var(--filete-2), 0 1px 2px var(--sombra-azul-suave), 0 14px 36px -22px var(--sombra-azul);
+  transition: transform var(--dur-slow) var(--spring), box-shadow var(--dur-slow) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .post:hover { transform: translateY(-3px); } .post:hover img { transform: scale(1.03); } }
+.post:focus-visible { outline: 2px solid var(--aguamarina-t); outline-offset: 3px; }
+.post-img { position: relative; aspect-ratio: 4 / 5; background: var(--sup-inset); overflow: hidden; }
+.post-img img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
+.post-img .sin-img { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tinta-3); font: 600 12px var(--font-body); }
+.chip {
+  position: absolute; z-index: 2; top: 10px; left: 10px;
+  padding: 6px 9px; border-radius: 999px;
+  background: rgba(5, 34, 50, .58); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 700 11px/1 var(--font-body); letter-spacing: .02em;
+}
+.chip.top { left: auto; right: 10px; background: var(--ambar); color: #3B2208; }
+.post-cuerpo { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.post-fecha { font: 600 12px/1 var(--font-body); color: var(--tinta-3); }
+.post-nums { display: flex; gap: 14px; font: 600 14px/1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--tinta); }
+.post-nums span { display: inline-flex; align-items: center; gap: 5px; }
+.post-nums svg { width: 15px; height: 15px; color: var(--tinta-3); }
+.er { display: grid; gap: 6px; }
+.er-barra { height: 4px; border-radius: 99px; background: var(--filete-2); overflow: hidden; }
+.er-barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--aguamarina), var(--petroleo)); transform-origin: left; }
+.er-txt { display: flex; justify-content: space-between; font: 600 11.5px/1 var(--font-body); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.er-txt b { color: var(--tinta); font-weight: 700; }
+.post-extra { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 600 11.5px/1.3 var(--font-body); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+
+/* Qué funciona */
+.rejilla-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.barras { display: grid; gap: 12px; }
+.fila { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 12px; font: 600 13px/1.2 var(--font-body); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.fila .pista { height: 10px; border-radius: 99px; background: var(--sup-inset); overflow: hidden; }
+.fila .pista i { display: block; height: 100%; border-radius: inherit; background: var(--aguamarina); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--spring); }
+.fila.mejor .pista i { background: var(--petroleo); }
+.fila .val { color: var(--tinta); font-weight: 700; min-width: 3ch; text-align: right; }
+.fila small { display: block; font-weight: 600; font-size: 11px; color: var(--tinta-3); margin-top: 2px; }
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 4px; }
+.dia { display: grid; grid-template-rows: 1fr auto; gap: 8px; height: 100%; text-align: center; font: 700 11px/1 var(--font-body); color: var(--tinta-3); }
+.dia .col { align-self: end; border-radius: 8px 8px 4px 4px; background: var(--sup-inset); box-shadow: inset 0 0 0 1px var(--filete-2); min-height: 4px; transform-origin: bottom; }
+.dia .col.con { background: linear-gradient(180deg, var(--aguamarina), color-mix(in srgb, var(--aguamarina) 55%, var(--petroleo))); box-shadow: none; }
+.dia .col.mejor { background: linear-gradient(180deg, var(--petroleo), var(--petroleo-x)); }
+.horas { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hora { padding: 7px 10px; border-radius: 10px; background: var(--sup-inset); font: 600 12px/1 var(--font-body); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.hora b { color: var(--tinta); }
+.tabla { width: 100%; border-collapse: collapse; font: 600 13px/1.2 var(--font-body); font-variant-numeric: tabular-nums; }
+.tabla th { text-align: left; font: 700 10.5px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-3); padding: 0 0 10px; }
+.tabla th:not(:first-child), .tabla td:not(:first-child) { text-align: right; }
+.tabla td { padding: 9px 0; border-top: 1px solid var(--filete-2); color: var(--tinta-2); }
+.tabla td:first-child { color: var(--petroleo); font-weight: 700; }
+
+/* Lecturas */
+.lecturas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lectura { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+.lectura .ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--aguamarina) 14%, transparent); color: var(--aguamarina-t); }
+.lectura .ico svg { width: 18px; height: 18px; }
+.lectura.aviso .ico { background: color-mix(in srgb, var(--ambar) 20%, transparent); color: #9A5B1E; }
+.lectura h3 { margin: 4px 0 6px; font: 500 15.5px/1.35 var(--font-display); }
+.lectura p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tinta-2); text-wrap: pretty; }
+
+/* Audiencia / bloqueado */
+.bloqueo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.bloqueo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.bloqueo ul li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--tinta-2); }
+.bloqueo ul li svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--tinta-3); }
+.pasos { margin: 0; padding: 18px 20px 18px 38px; border-radius: 18px; background: var(--sup-inset); font-size: 13.5px; line-height: 1.6; color: var(--tinta-2); }
+.pasos li + li { margin-top: 6px; }
+.pasos code { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 6px; border-radius: 6px; background: var(--sup-pagina); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--filete-2); }
+
+@media (max-width: 960px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rejilla-3, .lecturas, .bloqueo { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .panel { padding: 20px; border-radius: 22px; }
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .post-cuerpo { padding: 12px; }
+  .kpi { padding: 18px; }
+}
+body.tv .seccion { display: none; }
+
 /* ── Evolución ───────────────────────────────────────────────────────────── */
 .evolucion {
   margin-top: 20px;
@@ -626,7 +747,7 @@ body.tv .tv-cifras { display: flex; }
         </div>
         <dl class="t-pie">
           <div class="dato"><dt>Me gusta</dt><dd id="fb-megusta">—</dd></div>
-          <div class="dato"><dt>Del total</dt><dd id="fb-pct">—</dd></div>
+          <div class="dato"><dt>Hablando de esto</dt><dd id="fb-hablando">—</dd></div>
         </dl>
       </a>
 
@@ -653,7 +774,71 @@ body.tv .tv-cifras { display: flex; }
       </a>
     </section>
 
-    <section class="evolucion entra" style="--i:8" aria-labelledby="e-titulo">
+
+    <section class="seccion entra" style="--i:8" aria-labelledby="c-titulo" id="sec-contenido">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Contenido</p>
+          <h2 id="c-titulo">Cómo responde la comunidad</h2>
+          <p id="c-bajada">Me gusta y comentarios de cada publicación de Instagram, comparados con la cantidad de seguidores.</p>
+        </div>
+      </div>
+      <dl class="kpis" id="kpis"></dl>
+    </section>
+
+    <section class="seccion" aria-labelledby="p-titulo" id="sec-publicaciones">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Publicaciones</p>
+          <h2 id="p-titulo">Cada publicación, una por una</h2>
+          <p>La barra compara la interacción de cada una con la mejor de la serie.</p>
+        </div>
+        <div class="orden" role="group" aria-label="Ordenar publicaciones">
+          <button type="button" data-orden="fecha" aria-pressed="true">Recientes</button>
+          <button type="button" data-orden="er" aria-pressed="false">Mejores</button>
+        </div>
+      </div>
+      <div class="posts" id="posts"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="q-titulo" id="sec-funciona">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Qué funciona</p>
+          <h2 id="q-titulo">Formato, día y hashtags</h2>
+          <p id="q-nota"></p>
+        </div>
+      </div>
+      <div class="rejilla-3">
+        <div class="panel"><h3>Por formato</h3><p class="nota">Promedio de me gusta</p><div class="barras" id="formatos"></div></div>
+        <div class="panel"><h3>Por día de publicación</h3><p class="nota">Promedio de me gusta · hora de Bolivia</p><div class="dias" id="dias"></div><div class="horas" id="horas"></div></div>
+        <div class="panel"><h3>Hashtags</h3><p class="nota">Veces usado y me gusta promedio</p><table class="tabla" id="hashtags"><thead><tr><th>Hashtag</th><th>Usos</th><th>Me gusta</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="l-titulo" id="sec-lecturas">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Lecturas</p>
+          <h2 id="l-titulo">Lo que dicen los números</h2>
+          <p>Conclusiones calculadas a partir de los datos de esta página. Se reescriben solas con cada actualización.</p>
+        </div>
+      </div>
+      <div class="lecturas" id="lecturas"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="a-titulo" id="sec-audiencia">
+      <div class="s-cab">
+        <div>
+          <p class="sobretitulo">Alcance y audiencia</p>
+          <h2 id="a-titulo">A quién llega el contenido</h2>
+          <p id="a-bajada"></p>
+        </div>
+      </div>
+      <div id="audiencia"></div>
+    </section>
+
+    <section class="evolucion seccion" style="margin-top:20px" aria-labelledby="e-titulo">
       <div class="e-cab">
         <h2 id="e-titulo">Evolución</h2>
         <p id="e-resumen"></p>
@@ -785,7 +970,8 @@ body.tv .tv-cifras { display: flex; }
   $('t-fb').href = D.facebook.enlace;
   $('fb-nombre').textContent = D.facebook.nombre;
   $('fb-megusta').textContent = D.facebook.meGusta != null ? fmt.format(D.facebook.meGusta) : '—';
-  $('fb-pct').textContent = pct.format(pFb);
+  $('fb-hablando').textContent = D.facebook.hablando != null ? fmt.format(D.facebook.hablando) : '—';
+  $('fb-hablando').closest('.dato').title = 'Personas que interactuaron con la página en los últimos 7 días (dato de Meta)';
 
   if (D.instagram) {
     $('t-ig').href = D.instagram.enlace;
@@ -828,6 +1014,199 @@ body.tv .tv-cifras { display: flex; }
   pintarEstado();
   setInterval(pintarEstado, 60000);
   $('pie-fecha').textContent = fechaLarga.format(act);
+
+
+  // ════════════════════════════════════════════════════════════════════════
+  //  ANÁLISIS DE CONTENIDO
+  // ════════════════════════════════════════════════════════════════════════
+  const posts = (D.publicaciones ?? []).map((p) => ({ ...p, f: new Date(p.fecha) }));
+  const seg = Math.max(1, ig);
+  const zona = 'America/La_Paz';
+  const diaSem = new Intl.DateTimeFormat('es-BO', { weekday: 'short', timeZone: zona });
+  const horaFmt = new Intl.DateTimeFormat('es-BO', { hour: 'numeric', hourCycle: 'h23', timeZone: zona });
+  const horaMin = new Intl.DateTimeFormat('es-BO', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: zona });
+  const fechaPost = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', timeZone: zona });
+  const pct1 = new Intl.NumberFormat('es-BO', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nombreFormato = { CAROUSEL_ALBUM: 'Carrusel', IMAGE: 'Imagen', VIDEO: 'Video', REEL: 'Reel' };
+  const prom = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // Interacción = (me gusta + comentarios [+ guardados + compartidos si hay insights]) / seguidores.
+  posts.forEach((p) => {
+    p.inter = p.likes + p.comentarios + (p.insights ? (p.insights.saved ?? 0) + (p.insights.shares ?? 0) : 0);
+    p.er = p.inter / seg;
+    p.dow = new Date(p.f.toLocaleString('en-US', { timeZone: zona })).getDay(); // 0 = domingo, hora de Bolivia
+    p.hora = Number(horaFmt.format(p.f));
+  });
+  const n = posts.length;
+  const preliminar = n < 12;
+
+  if (!n) {
+    ['sec-contenido', 'sec-publicaciones', 'sec-funciona', 'sec-lecturas'].forEach((id) => ($(id).hidden = true));
+  } else {
+    // ── KPIs ──
+    const erProm = prom(posts.map((p) => p.er));
+    const likesProm = prom(posts.map((p) => p.likes));
+    const comTot = posts.reduce((a, p) => a + p.comentarios, 0);
+    const ordenFecha = [...posts].sort((a, b) => a.f - b.f);
+    const diasSpan = Math.max(1, (ordenFecha.at(-1).f - ordenFecha[0].f) / 864e5);
+    const porSemana = n > 1 ? (n - 1) / diasSpan * 7 : null;
+    const desdeUltima = Math.floor((Date.now() - ordenFecha.at(-1).f) / 864e5);
+    const kpis = [
+      ['Tasa de interacción', pct1.format(erProm), 'por publicación · referencia sana en Instagram: 1–3 %'],
+      ['Me gusta', fmt.format(Math.round(likesProm)), `promedio por publicación · ${fmt.format(posts.reduce((a, p) => a + p.likes, 0))} en total`],
+      ['Comentarios', fmt.format(comTot), `${fmt1.format(comTot / n)} por publicación · 1 cada ${fmt.format(Math.round(posts.reduce((a, p) => a + p.likes, 0) / Math.max(1, comTot)))} me gusta`],
+      ['Ritmo', porSemana != null ? `${fmt1.format(porSemana)}<small>/sem</small>` : '—', desdeUltima === 0 ? 'Última publicación: hoy' : `Última publicación: hace ${desdeUltima} ${desdeUltima === 1 ? 'día' : 'días'}`],
+    ];
+    $('kpis').innerHTML = kpis.map(([t, v, pie]) => `<div class="panel kpi"><dt>${t}</dt><dd>${v}</dd><div class="kpi-pie">${pie}</div></div>`).join('');
+
+    // ── Publicaciones ──
+    const maxEr = Math.max(...posts.map((p) => p.er));
+    const mejor = posts.reduce((a, b) => (b.er > a.er ? b : a));
+    const icoLike = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+    const icoCom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.6-.8L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>';
+    function pintarPosts(orden) {
+      const lista = [...posts].sort(orden === 'er' ? (a, b) => b.er - a.er : (a, b) => b.f - a.f);
+      $('posts').innerHTML = lista.map((p) => {
+        const tipo = nombreFormato[p.formato] ?? p.formato;
+        const extra = p.insights ? `<div class="post-extra"><span>Alcance ${fmt.format(p.insights.reach ?? 0)}</span><span>Guardados ${fmt.format(p.insights.saved ?? 0)}</span><span>Compartidos ${fmt.format(p.insights.shares ?? 0)}</span></div>` : '';
+        const resumen = esc((p.texto.split('\n')[0] || '').slice(0, 90));
+        return `<a class="post" href="${esc(p.enlace)}" target="_blank" rel="noopener" aria-label="${tipo} del ${fechaPost.format(p.f)}: ${fmt.format(p.likes)} me gusta, ${fmt.format(p.comentarios)} comentarios. ${resumen}">
+          <div class="post-img">
+            ${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+            <span class="sin-img">Ver en Instagram</span>
+            <span class="chip">${tipo}${p.laminas > 1 ? ` · ${p.laminas}` : ''}</span>
+            ${p === mejor && n > 1 ? '<span class="chip top">Mejor</span>' : ''}
+          </div>
+          <div class="post-cuerpo">
+            <div class="post-fecha">${diaSem.format(p.f)} ${fechaPost.format(p.f)} · ${horaMin.format(p.f)}</div>
+            <div class="post-nums"><span>${icoLike}${fmt.format(p.likes)}</span><span>${icoCom}${fmt.format(p.comentarios)}</span></div>
+            <div class="er">
+              <div class="er-barra"><i style="transform:scaleX(${maxEr ? p.er / maxEr : 0})"></i></div>
+              <div class="er-txt"><span>Interacción</span><b>${pct1.format(p.er)}</b></div>
+            </div>
+            ${extra}
+          </div>
+        </a>`;
+      }).join('');
+    }
+    pintarPosts('fecha');
+    document.querySelectorAll('.orden button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.orden button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pintarPosts(b.dataset.orden);
+    }));
+
+    // ── Qué funciona ──
+    $('q-nota').textContent = preliminar
+      ? `Con ${n} publicaciones, tomalo como una pista y no como una regla: cada publicación nueva afina estas comparaciones.`
+      : `Calculado sobre ${n} publicaciones.`;
+
+    const grupos = (clave) => {
+      const m = new Map();
+      posts.forEach((p) => { const k = clave(p); m.set(k, [...(m.get(k) ?? []), p]); });
+      return [...m.entries()].map(([k, l]) => ({ k, n: l.length, likes: prom(l.map((p) => p.likes)), com: prom(l.map((p) => p.comentarios)), er: prom(l.map((p) => p.er)) }));
+    };
+    const fmts = grupos((p) => nombreFormato[p.formato] ?? p.formato).sort((a, b) => b.likes - a.likes);
+    const maxF = Math.max(...fmts.map((g) => g.likes));
+    $('formatos').innerHTML = fmts.map((g, i) => `<div class="fila ${i === 0 && fmts.length > 1 ? 'mejor' : ''}"><span>${g.k}<small>${g.n} ${g.n === 1 ? 'publicación' : 'publicaciones'}</small></span><span class="pista"><i data-x="${g.likes / maxF}"></i></span><span class="val">${fmt1.format(g.likes)}</span></div>`).join('');
+
+    const porDia = Array.from({ length: 7 }, (_, d) => posts.filter((p) => p.dow === d));
+    const ordenDias = [1, 2, 3, 4, 5, 6, 0];
+    const nombresDia = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const maxD = Math.max(...porDia.map((l) => prom(l.map((p) => p.likes))));
+    const mejorDia = porDia.map((l, d) => ({ d, v: prom(l.map((p) => p.likes)) })).sort((a, b) => b.v - a.v)[0];
+    $('dias').innerHTML = ordenDias.map((d) => {
+      const l = porDia[d], v = prom(l.map((p) => p.likes));
+      return `<div class="dia" title="${nombresDia[d]}: ${l.length ? `${fmt1.format(v)} me gusta promedio en ${l.length} ${l.length === 1 ? 'publicación' : 'publicaciones'}` : 'sin publicaciones'}"><span class="col ${l.length ? 'con' : ''} ${l.length && d === mejorDia.d ? 'mejor' : ''}" style="height:${l.length ? Math.max(8, (v / maxD) * 100) : 4}%"></span><span>${nombresDia[d]}</span></div>`;
+    }).join('');
+    const franjas = [['Madrugada', 0, 6], ['Mañana', 6, 12], ['Tarde', 12, 19], ['Noche', 19, 24]];
+    $('horas').innerHTML = franjas.map(([nom, a, b]) => {
+      const l = posts.filter((p) => p.hora >= a && p.hora < b);
+      return l.length ? `<span class="hora">${nom} · <b>${fmt1.format(prom(l.map((p) => p.likes)))}</b> (${l.length})</span>` : '';
+    }).join('');
+
+    const tags = new Map();
+    posts.forEach((p) => p.hashtags.forEach((h) => tags.set(h, [...(tags.get(h) ?? []), p.likes])));
+    const filasTag = [...tags.entries()].map(([h, l]) => ({ h, n: l.length, v: prom(l) })).sort((a, b) => b.n - a.n || b.v - a.v).slice(0, 8);
+    $('hashtags').querySelector('tbody').innerHTML = filasTag.map((t) => `<tr><td>${esc(t.h)}</td><td>${t.n}</td><td>${fmt1.format(t.v)}</td></tr>`).join('');
+
+    // ── Lecturas automáticas (reglas simples y honestas) ──
+    const L = [];
+    const icoS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>';
+    const icoA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+    const icoI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>';
+    if (n > 1) {
+      const resto = prom(posts.filter((p) => p !== mejor).map((p) => p.likes));
+      const veces = resto ? mejor.likes / resto : 0;
+      const primera = (mejor.texto.split('\n')[0] || '').replace(/[#].*$/, '').trim();
+      if (veces >= 1.5) L.push(['ok', `La mejor publicación multiplicó por ${fmt1.format(veces)} al resto`, `La del ${fechaPost.format(mejor.f)} («${esc(primera.slice(0, 70))}${primera.length > 70 ? '…' : ''}») sumó ${fmt.format(mejor.likes)} me gusta y ${fmt.format(mejor.comentarios)} comentarios; las demás promedian ${fmt1.format(resto)} me gusta. Vale la pena repetir su tema o su forma.`]);
+    }
+    if (fmts.length > 1) {
+      const [a, b] = fmts;
+      const dif = b.likes ? a.likes / b.likes : 0;
+      L.push([dif >= 1.2 ? 'ok' : 'info', dif >= 1.2 ? `${a.k} rinde más que ${b.k.toLowerCase()}` : `${a.k} y ${b.k.toLowerCase()} rinden parecido`, `${a.k}: ${fmt1.format(a.likes)} me gusta en promedio (${a.n}). ${b.k}: ${fmt1.format(b.likes)} (${b.n}).${a.n < 3 || b.n < 3 ? ' Hay pocas publicaciones de cada formato: probá unas cuantas más antes de decidir.' : ''}`]);
+    }
+    const conPregunta = posts.filter((p) => p.pregunta);
+    if (conPregunta.length) {
+      const comPreg = prom(conPregunta.map((p) => p.comentarios));
+      L.push([comPreg < 3 ? 'aviso' : 'ok', comPreg < 3 ? 'Las preguntas todavía no generan conversación' : 'Las preguntas generan conversación', `${conPregunta.length} de ${n} publicaciones invitan a comentar y promedian ${fmt1.format(comPreg)} ${comPreg === 1 ? 'comentario' : 'comentarios'}. ${comPreg < 3 ? 'Probá preguntas cerradas y fáciles de responder («¿A o B?», «contá con un emoji»), y respondé cada comentario en la primera hora.' : 'Seguí respondiendo rápido: alimenta el alcance.'}`]);
+    }
+    if (porSemana != null) {
+      L.push([desdeUltima > 4 ? 'aviso' : 'info', desdeUltima > 4 ? `Pasaron ${desdeUltima} días desde la última publicación` : `Ritmo de ${fmt1.format(porSemana)} publicaciones por semana`, desdeUltima > 4 ? `El ritmo venía siendo de ${fmt1.format(porSemana)} por semana. La constancia pesa más que el volumen: mejor 3 por semana fijas que ráfagas.` : `Mantener entre 3 y 5 por semana suele sostener el crecimiento sin cansar a la audiencia.`]);
+    }
+    const fijos = filasTag.filter((t) => t.n === n && n > 2);
+    if (fijos.length) L.push(['info', `${fijos.length === 1 ? 'Un hashtag va' : `${fijos.length} hashtags van`} en todas las publicaciones`, `${fijos.map((t) => esc(t.h)).join(', ')} ${fijos.length === 1 ? 'aparece' : 'aparecen'} siempre, así que no explican diferencias. Los que sí varían son los que conviene comparar en la tabla.`]);
+    const igPorPost = ig / Math.max(1, D.instagram?.publicaciones ?? n);
+    L.push(['info', `${fmt1.format(igPorPost)} seguidores por publicación`, `Instagram tiene ${fmt.format(ig)} seguidores con ${fmt.format(D.instagram?.publicaciones ?? n)} publicaciones. Facebook suma ${fmt.format(fb)} seguidores y ${D.facebook.hablando != null ? `${fmt.format(D.facebook.hablando)} personas interactuaron con la página en la última semana.` : 'sin dato de interacción semanal.'}`]);
+    const icono = { ok: icoS, aviso: icoA, info: icoI };
+    $('lecturas').innerHTML = L.slice(0, 6).map(([t, h, p]) => `<article class="panel lectura ${t === 'aviso' ? 'aviso' : ''}"><span class="ico" aria-hidden="true">${icono[t]}</span><div><h3>${h}</h3><p>${p}</p></div></article>`).join('');
+  }
+
+  // ── Alcance y audiencia: datos si hay permiso; si no, cómo desbloquearlo ──
+  const bloq = new Set(D.bloqueado ?? []);
+  const II = D.igInsights, AU = D.audiencia;
+  if (II || AU) {
+    $('a-bajada').textContent = `Últimos ${II?.periodoDias ?? 28} días, según Meta.`;
+    const t = II?.totales ?? {};
+    const k = [['Alcance', t.reach, 'cuentas únicas que vieron algo'], ['Cuentas que interactuaron', t.accounts_engaged, 'dieron me gusta, comentaron, guardaron…'], ['Visitas al perfil', t.profile_views, ''], ['Clics al sitio web', t.website_clicks, 'desde el enlace de la bio']].filter(([, v]) => v != null);
+    const barrasDe = (lista, tope = 6) => { const m = Math.max(...lista.map((x) => x.valor), 1); return lista.slice(0, tope).map((x, i) => `<div class="fila ${i === 0 ? 'mejor' : ''}"><span>${esc(x.clave)}</span><span class="pista"><i data-x="${x.valor / m}"></i></span><span class="val">${fmt.format(x.valor)}</span></div>`).join(''); };
+    $('audiencia').innerHTML = `
+      ${k.length ? `<dl class="kpis">${k.map(([a, v, p]) => `<div class="panel kpi"><dt>${a}</dt><dd>${fmt.format(v)}</dd><div class="kpi-pie">${p}</div></div>`).join('')}</dl>` : ''}
+      ${AU ? `<div class="rejilla-3" style="margin-top:16px">
+        <div class="panel"><h3>Ciudades</h3><p class="nota">Seguidores de Instagram</p><div class="barras">${barrasDe(AU.ciudades)}</div></div>
+        <div class="panel"><h3>Edad y género</h3><p class="nota">Seguidores de Instagram</p><div class="barras">${barrasDe(AU.edadGenero.map((x) => ({ ...x, clave: x.clave.replace(' · F', ' · mujeres').replace(' · M', ' · hombres').replace(' · U', ' · sin dato') })), 6)}</div></div>
+        <div class="panel"><h3>Países</h3><p class="nota">Seguidores de Instagram</p><div class="barras">${barrasDe(AU.paises)}</div></div>
+      </div>` : ''}`;
+  } else {
+    $('a-bajada').textContent = 'Meta tiene estos datos, pero el token actual no tiene permiso para leerlos.';
+    const falta = [
+      ['Alcance de cada publicación y de la cuenta (cuántas personas lo vieron)', bloq.has('ig_insights_cuenta') || bloq.has('ig_insights_publicacion')],
+      ['Guardados y compartidos por publicación: lo que más predice el alcance', bloq.has('ig_insights_publicacion')],
+      ['Visitas al perfil y clics al enlace de la bio', bloq.has('ig_insights_cuenta')],
+      ['Seguidores nuevos por día', bloq.has('ig_insights_cuenta')],
+      ['Ciudades, edad y género de la audiencia', bloq.has('ig_audiencia')],
+      ['Publicaciones de Facebook con reacciones, comentarios y compartidos', bloq.has('fb_publicaciones')],
+      ['Alcance e interacción de la página de Facebook', bloq.has('fb_insights')],
+    ].filter(([, b]) => b);
+    const candado = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    $('audiencia').innerHTML = `<div class="panel bloqueo">
+      <div><h3>Se desbloquea con más permisos</h3><p class="nota">Aparece aquí solo, sin tocar la página, en la próxima actualización.</p>
+        <ul>${falta.map(([t]) => `<li>${candado}<span>${t}</span></li>`).join('')}</ul></div>
+      <ol class="pasos">
+        <li>Abrir el <b>Explorador de la Graph API</b> de Meta y elegir la app <b>ContadorDeSeguidores</b>.</li>
+        <li>Agregar los permisos <code>instagram_manage_insights</code>, <code>read_insights</code> y <code>pages_read_user_content</code>.</li>
+        <li><b>Generate Access Token</b> y aceptar para la página AloVida.</li>
+        <li>Volver a correr <code>scripts/token-permanente.mjs</code> con ese token.</li>
+      </ol>
+    </div>`;
+  }
+
+  // Barras horizontales: crecen al entrar en pantalla.
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.pista i').forEach((i) => (i.style.transform = `scaleX(${i.dataset.x})`));
+    io.unobserve(e.target);
+  }), { threshold: .3 }) : null;
+  document.querySelectorAll('.barras').forEach((b) => io ? io.observe(b) : b.querySelectorAll('.pista i').forEach((i) => (i.style.transform = `scaleX(${i.dataset.x})`)));
 
   // ── Gráfico de evolución (SVG a mano, sin librerías) ──
   const NS = 'http://www.w3.org/2000/svg';

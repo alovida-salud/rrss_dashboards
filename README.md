@@ -8,6 +8,15 @@ Dashboard minimalista con los seguidores de AloVida en Facebook e Instagram, con
 | Pantalla / TV (se recarga cada 10 min, tecla `f` = pantalla completa) | `index.html?tv` |
 | Vista de ejemplo con historial simulado | `index.html?demo` |
 
+## Qué muestra
+
+- **Comunidad:** total, reparto Facebook / Instagram, meta automática y evolución diaria.
+- **Contenido:** tasa de interacción, me gusta y comentarios promedio, ritmo de publicación.
+- **Publicaciones:** cada publicación de Instagram con miniatura, formato, interacción; orden por recientes o mejores.
+- **Qué funciona:** comparación por formato, día y franja horaria (hora de Bolivia) y hashtags.
+- **Lecturas:** conclusiones automáticas a partir de los datos.
+- **Alcance y audiencia:** alcance, visitas al perfil, clics, guardados, compartidos, ciudades, edad y género. Se llena sola cuando el token tiene los permisos `instagram_manage_insights`, `read_insights` y `pages_read_user_content`; mientras tanto la página explica cómo desbloquearlo.
+
 ## Cómo se actualiza
 
 `scripts/actualizar.mjs` lee la Meta Graph API y regenera `datos.js` (lo único que lee la página) y `historial.json` (un punto por día, con el que se dibuja la evolución). El token **nunca** se escribe en esos archivos.
